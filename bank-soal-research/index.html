@@ -5,608 +5,207 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Idea Validation — SaaS Bank Soal & Try Out</title>
 <style>
-/* ===== DESIGN TOKENS ===== */
-:root {
-  --accent:        #C8881A;
-  --accent-dim:    #E8A93A;
-  --accent-bg:     #FDF5E4;
-  --teal:          #1A7A6E;
-  --teal-bg:       #E3F5F2;
-  --red:           #C03530;
-  --red-bg:        #FDECEB;
-  --surface:       #F8F7F3;
-  --raised:        #EFECE5;
-  --border:        #DDD9D0;
-  --ink:           #18191F;
-  --ink-2:         #4B4E60;
-  --ink-3:         #8A8D9B;
-  --shadow-sm:     0 1px 3px rgba(0,0,0,.06), 0 3px 12px rgba(0,0,0,.04);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --accent:      #D49C2F;
-    --accent-dim:  #A87018;
-    --accent-bg:   #1F1709;
-    --teal:        #2A9A8D;
-    --teal-bg:     #08201E;
-    --red:         #E05545;
-    --red-bg:      #1E0A09;
-    --surface:     #0F1019;
-    --raised:      #171924;
-    --border:      #252838;
-    --ink:         #EAE7DF;
-    --ink-2:       #A5A8BC;
-    --ink-3:       #5E6178;
-    --shadow-sm:   0 1px 4px rgba(0,0,0,.3), 0 4px 20px rgba(0,0,0,.2);
-  }
-}
-:root[data-theme="light"] {
-  --accent:        #C8881A; --accent-dim: #E8A93A; --accent-bg: #FDF5E4;
-  --teal:          #1A7A6E; --teal-bg: #E3F5F2;
-  --red:           #C03530; --red-bg: #FDECEB;
-  --surface:       #F8F7F3; --raised: #EFECE5; --border: #DDD9D0;
-  --ink:           #18191F; --ink-2: #4B4E60; --ink-3: #8A8D9B;
-  --shadow-sm:     0 1px 3px rgba(0,0,0,.06), 0 3px 12px rgba(0,0,0,.04);
-}
-:root[data-theme="dark"] {
-  --accent:      #D49C2F; --accent-dim: #A87018; --accent-bg: #1F1709;
-  --teal:        #2A9A8D; --teal-bg: #08201E;
-  --red:         #E05545; --red-bg: #1E0A09;
-  --surface:     #0F1019; --raised: #171924; --border: #252838;
-  --ink:         #EAE7DF; --ink-2: #A5A8BC; --ink-3: #5E6178;
-  --shadow-sm:   0 1px 4px rgba(0,0,0,.3), 0 4px 20px rgba(0,0,0,.2);
-}
+    :root {
+      --ink:         #1A1A1A;
+      --ink-soft:    #4A4A4A;
+      --paper:       #F8F7F4;
+      --paper-mid:   #EFEFEB;
+      --paper-dark:  #E4E3DE;
+      --accent:      #1D4ED8;
+      --accent-light:#DBEAFE;
+      --danger:      #B91C1C;
+      --danger-light:#FEE2E2;
+      --warn:        #92400E;
+      --warn-light:  #FEF3C7;
+      --good:        #065F46;
+      --good-light:  #D1FAE5;
+      --muted:       #6B7280;
+      --line:        #D1D5DB;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-serif: Georgia, 'Times New Roman', serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink:         #F0EFE9;
+        --ink-soft:    #A0A09A;
+        --paper:       #141414;
+        --paper-mid:   #1E1E1E;
+        --paper-dark:  #272727;
+        --accent:      #60A5FA;
+        --accent-light:#1E3A5F;
+        --danger:      #F87171;
+        --danger-light:#450A0A;
+        --warn:        #FCD34D;
+        --warn-light:  #451A03;
+        --good:        #34D399;
+        --good-light:  #022C22;
+        --muted:       #6B7280;
+        --line:        #2A2A2A;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 6rem;
+    }
+    @media (min-width: 640px) { body { padding: 4rem 2rem 8rem; } }
 
-/* ===== RESET ===== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    /* CONTAINER — neutralised, body is already constrained */
+    .container { }
 
-body {
-  background: var(--surface);
-  color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
+    /* HERO → root header style */
+    #bg-canvas { display: none; }
+    .hero { margin-bottom: 3rem; }
+    .eyebrow-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+    .chip {
+      display: inline-block; padding: 0.12rem 0.45rem; border-radius: 2px;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.05em; white-space: nowrap;
+      background: var(--paper-mid); color: var(--muted); border: none;
+    }
+    .chip.warn { background: var(--warn-light); color: var(--warn); }
+    .chip.danger { background: var(--danger-light); color: var(--danger); }
+    .hero h1 {
+      font-family: var(--font-serif); font-size: clamp(1.7rem, 4vw, 2.6rem);
+      font-weight: normal; line-height: 1.2; color: var(--ink);
+      margin-bottom: 0.7rem; text-wrap: balance;
+    }
+    .hero-sub { font-size: 0.95rem; color: var(--ink-soft); max-width: 55ch; margin-bottom: 1.5rem; line-height: 1.6; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); }
+    .meta-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .meta-label { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); }
+    .meta-value { font-size: 0.75rem; color: var(--muted); }
 
-/* ===== LAYOUT ===== */
-.container { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+    /* SECTIONS */
+    section { margin-bottom: 3.5rem; }
+    .sec-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: normal; color: var(--ink); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); text-wrap: balance; }
+    .sec-intro { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 1.2rem; line-height: 1.7; }
+    h3 { font-size: 0.87rem; font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; }
+    p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.85rem; line-height: 1.7; }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); }
 
-/* ===== HERO ===== */
-.hero {
-  position: relative;
-  padding: 80px 28px 72px;
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-}
-#bg-canvas {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .55;
-}
-.hero-inner { position: relative; max-width: 860px; margin: 0 auto; }
+    /* VERDICT STRIP → verdict-grid style */
+    .verdict-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .vc { background: var(--paper); padding: 1.1rem 1.2rem; }
+    .vc-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    .vc.go .vc-label { color: var(--good); }
+    .vc.warn .vc-label { color: var(--warn); }
+    .vc.stop .vc-label { color: var(--danger); }
+    .vc h3 { font-size: 0.85rem; margin-bottom: 0.4rem; }
+    .vc p { font-size: 0.75rem; line-height: 1.5; margin-bottom: 0; color: var(--ink-soft); }
 
-.eyebrow-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 32px;
-}
-.chip {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 3px;
-  border: 1px solid var(--border);
-  background: var(--raised);
-  color: var(--ink-3);
-}
-.chip.accent {
-  background: var(--accent-bg);
-  color: var(--accent);
-  border-color: var(--accent-dim);
-}
-.chip.teal {
-  background: var(--teal-bg);
-  color: var(--teal);
-  border-color: var(--teal);
-}
+    /* STAT BAND → stats style */
+    .stat-band { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .stat-cell { background: var(--paper); padding: 1.1rem 1.3rem; display: flex; flex-direction: column; gap: 0; }
+    .stat-n { font-family: var(--font-serif); font-size: 1.75rem; font-weight: normal; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat-n.a, .stat-n.t, .stat-n.r, .stat-n.i { color: var(--ink); }
+    .stat-l { font-size: 0.7rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.4; max-width: none; }
 
-.hero h1 {
-  font-size: clamp(34px, 6.5vw, 58px);
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
-  text-wrap: balance;
-  margin-bottom: 22px;
-}
-.hero h1 mark {
-  background: none;
-  color: var(--accent);
-}
+    /* TABLE */
+    .table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    thead th { background: var(--paper-mid); color: var(--ink); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 0.9rem; text-align: left; border-bottom: 2px solid var(--line); white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid var(--line); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody td { padding: 0.65rem 0.9rem; color: var(--ink-soft); vertical-align: top; line-height: 1.5; }
+    tbody tr:hover td { background: var(--paper-mid); }
+    td.name { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; vertical-align: middle; }
+    .dot.yes { background: var(--good); }
+    .dot.part { background: var(--warn); }
+    .dot.no { background: var(--line); border: 1px solid var(--muted); }
 
-.hero-sub {
-  font-size: 17px;
-  color: var(--ink-2);
-  max-width: 560px;
-  line-height: 1.6;
-  margin-bottom: 40px;
-}
+    /* FACT LIST → findings style */
+    .fact-list { list-style: none; display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .fact { display: grid; grid-template-columns: 4px 1fr; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .fact:last-child { border-bottom: none; }
+    .fact.bad { --bar: var(--danger); }
+    .fact.neutral { --bar: var(--muted); }
+    .fact.ok { --bar: var(--good); }
+    .fact-icon {
+      background: var(--bar, var(--muted));
+      width: 4px;
+      font-size: 0; /* hide icon text, use bar instead */
+    }
+    .fact-body { padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .fact-body strong { font-size: 0.87rem; font-weight: 700; color: var(--ink); line-height: 1.4; }
+    .fact-body span { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
 
-.hero-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px;
-}
-.meta-item { display: flex; flex-direction: column; gap: 3px; }
-.meta-label {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.meta-value {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
+    /* BLOCKQUOTE */
+    blockquote { border-left: 4px solid var(--accent); padding: 1.1rem 1.3rem; margin: 1.2rem 0; background: var(--accent-light); border-radius: 0 4px 4px 0; }
+    blockquote p { font-size: 0.9rem; color: var(--ink); margin-bottom: 0.3rem; }
+    blockquote cite { font-size: 0.75rem; color: var(--muted); font-style: normal; display: block; margin-top: 0.3rem; }
 
-/* ===== SECTION WRAPPERS ===== */
-section { padding: 60px 0; border-bottom: 1px solid var(--border); }
-section:last-of-type { border-bottom: none; }
+    /* NOTE */
+    .note { font-size: 0.8rem; color: var(--ink-soft); background: var(--paper-mid); border: 1px solid var(--line); border-radius: 4px; padding: 0.9rem 1.1rem; margin-top: 1rem; line-height: 1.6; }
 
-.sec-label {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 8px;
-}
+    /* RISK LIST → findings style with left bar */
+    .risk-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .risk { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--paper); border-left: 4px solid var(--line); }
+    .risk:last-child { border-bottom: none; }
+    .risk.h { border-left-color: var(--danger); }
+    .risk.m { border-left-color: var(--warn); }
+    .risk-sev { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.3rem; }
+    .risk.h .risk-sev { color: var(--danger); }
+    .risk.m .risk-sev { color: var(--warn); }
+    .risk h3 { font-size: 0.87rem; margin-bottom: 0.3rem; }
+    .risk p { font-size: 0.8rem; line-height: 1.6; margin-bottom: 0; color: var(--ink-soft); }
 
-h2 {
-  font-size: clamp(22px, 3.8vw, 30px);
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.18;
-  text-wrap: balance;
-  margin-bottom: 14px;
-}
+    /* OPEN QUESTIONS */
+    .q-list { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .q-item { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); background: var(--paper); display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; }
+    .q-item:last-child { border-bottom: none; }
+    .q-item strong { font-size: 0.87rem; font-weight: 700; color: var(--ink); display: block; margin-bottom: 0.3rem; line-height: 1.4; }
+    .q-item p { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; margin-bottom: 0; }
+    .q-badge { display: inline-block; padding: 0.12rem 0.45rem; border-radius: 2px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; border: none; align-self: start; }
+    .q-badge.unk { background: var(--danger-light); color: var(--danger); }
+    .q-badge.partial { background: var(--warn-light); color: var(--warn); }
 
-.sec-intro {
-  font-size: 15px;
-  color: var(--ink-2);
-  max-width: 680px;
-  margin-bottom: 36px;
-  line-height: 1.65;
-}
+    /* INTERVIEW GUIDE */
+    .guide-list { display: flex; flex-direction: column; gap: 1rem; margin: 1.2rem 0; }
+    .guide-block { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .guide-hd { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1.1rem; background: var(--paper-mid); border-bottom: 1px solid var(--line); }
+    .guide-time { font-size: 0.75rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 40px; }
+    .guide-title { font-size: 0.87rem; font-weight: 700; color: var(--ink); }
+    .guide-qs { padding: 0.9rem 1.1rem; display: flex; flex-direction: column; gap: 0.5rem; background: var(--paper); }
+    .guide-q { font-size: 0.82rem; color: var(--ink-soft); padding-left: 1rem; position: relative; line-height: 1.6; }
+    .guide-q::before { content: '·'; position: absolute; left: 0; color: var(--muted); }
 
-h3 {
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-  margin-bottom: 6px;
-}
+    /* FOOTER */
+    .footer { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); text-align: left; }
+    .footer p { font-size: 0.72rem; color: var(--muted); margin-bottom: 0.25rem; }
+    .footer p:last-child { margin-bottom: 0; }
 
-p { color: var(--ink-2); }
-p + p { margin-top: 12px; }
-
-/* ===== VERDICT CARDS ===== */
-.verdict-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-  gap: 10px;
-  margin-bottom: 32px;
-}
-.verdict-card {
-  padding: 20px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--raised);
-}
-.verdict-card.go  { background: var(--teal-bg);   border-color: var(--teal); }
-.verdict-card.warn { background: var(--accent-bg); border-color: var(--accent-dim); }
-.verdict-card.risk { background: var(--red-bg);    border-color: var(--red); }
-
-.verdict-icon { font-size: 20px; margin-bottom: 10px; display: block; }
-.verdict-card h3 { font-size: 13px; margin-bottom: 6px; }
-.verdict-card p  { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
-.verdict-card.go   h3 { color: var(--teal); }
-.verdict-card.warn h3 { color: var(--accent); }
-.verdict-card.risk h3 { color: var(--red); }
-
-/* ===== STAT ROW ===== */
-.stat-band {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  margin-bottom: 32px;
-}
-.stat-cell {
-  background: var(--raised);
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.stat-number {
-  font-size: 34px;
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.stat-number.a { color: var(--accent); }
-.stat-number.t { color: var(--teal);  }
-.stat-number.i { color: var(--ink);   }
-.stat-label {
-  font-size: 12px;
-  color: var(--ink-3);
-  line-height: 1.4;
-  max-width: 140px;
-}
-
-/* ===== COMPETITOR TABLE ===== */
-.table-wrap {
-  overflow-x: auto;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  margin-bottom: 20px;
-}
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th {
-  text-align: left;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  padding: 11px 14px;
-  background: var(--raised);
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
-}
-td {
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: middle;
-  color: var(--ink-2);
-}
-tr:last-child td { border-bottom: none; }
-td.name { font-weight: 600; color: var(--ink); white-space: nowrap; }
-td.focus { font-size: 12px; }
-
-.dot {
-  display: inline-block;
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-.dot.yes  { background: var(--teal); }
-.dot.part { background: var(--accent); }
-.dot.no   { background: var(--border); border: 1px solid var(--ink-3); }
-
-.gap-tag {
-  display: inline-block;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .05em;
-  text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 3px;
-  background: var(--accent-bg);
-  color: var(--accent);
-  border: 1px solid var(--accent-dim);
-  white-space: nowrap;
-}
-
-/* ===== PERSONAS ===== */
-.persona-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
-}
-.persona-card {
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-}
-.persona-top {
-  padding: 20px;
-  background: var(--raised);
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.persona-avatar {
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 17px;
-  font-weight: 800;
-  color: #fff;
-  flex-shrink: 0;
-}
-.persona-avatar.a1 { background: var(--accent); }
-.persona-avatar.a2 { background: var(--teal); }
-.persona-avatar.a3 { background: #5A72E8; }
-
-.persona-name { font-size: 14px; font-weight: 700; }
-.persona-role { font-size: 12px; color: var(--ink-3); margin-top: 1px; }
-.persona-bottom { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
-.p-section-label {
-  font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-  margin-bottom: 4px;
-}
-.persona-bottom p { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
-
-/* ===== JOBS TO BE DONE ===== */
-.jtbd-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
-.jtbd-item {
-  display: grid;
-  grid-template-columns: 28px 1fr 56px;
-  align-items: center;
-  gap: 14px;
-  padding: 15px 18px;
-  background: var(--raised);
-  border: 1px solid var(--border);
-  border-radius: 5px;
-}
-.jtbd-rank {
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-.jtbd-body { display: flex; flex-direction: column; gap: 2px; }
-.jtbd-body strong { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.35; }
-.jtbd-body span   { font-size: 12px; color: var(--ink-3); }
-.bar-wrap { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
-.bar-track {
-  width: 56px; height: 4px;
-  background: var(--border);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.bar-fill { height: 100%; border-radius: 2px; background: var(--accent); }
-.bar-val { font-size: 10px; color: var(--ink-3); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-/* ===== PAIN POINTS ===== */
-.pain-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
-  margin-bottom: 24px;
-}
-.pain-card {
-  padding: 18px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--raised);
-  border-top: 3px solid var(--border);
-}
-.pain-card.h { border-top-color: var(--red); }
-.pain-card.m { border-top-color: var(--accent); }
-.pain-card.l { border-top-color: var(--teal); }
-.pain-sev {
-  font-size: 9.5px; font-weight: 800;
-  letter-spacing: .09em; text-transform: uppercase;
-  color: var(--ink-3); margin-bottom: 7px;
-}
-.pain-card.h .pain-sev { color: var(--red);    }
-.pain-card.m .pain-sev { color: var(--accent);  }
-.pain-card.l .pain-sev { color: var(--teal);   }
-.pain-card h3 { font-size: 13.5px; margin-bottom: 6px; }
-.pain-card p  { font-size: 12.5px; line-height: 1.5; }
-
-/* ===== VALIDATION VERDICT ===== */
-.verdict-hero {
-  background: var(--raised);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 36px 32px;
-  text-align: center;
-  margin-bottom: 28px;
-}
-.verd-eyebrow {
-  font-size: 10px; font-weight: 800;
-  letter-spacing: .12em; text-transform: uppercase;
-  color: var(--ink-3); margin-bottom: 14px;
-}
-.verd-word {
-  font-size: 52px; font-weight: 900;
-  letter-spacing: -0.04em; line-height: 1;
-  color: var(--teal); margin-bottom: 10px;
-}
-.verd-sub {
-  font-size: 15px; color: var(--ink-2);
-  max-width: 520px; margin: 0 auto;
-  line-height: 1.55;
-}
-.score-band {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  margin-top: 24px;
-}
-.score-cell {
-  background: var(--raised);
-  padding: 16px 12px;
-  text-align: center;
-}
-.score-val {
-  font-size: 26px; font-weight: 900;
-  letter-spacing: -0.03em; line-height: 1;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 5px;
-}
-.score-val.t { color: var(--teal);   }
-.score-val.a { color: var(--accent); }
-.score-name  { font-size: 11px; color: var(--ink-3); line-height: 1.35; }
-
-/* ===== RESEARCH HYPOTHESES ===== */
-.hyp-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-.hyp-item {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 18px;
-  border: 1px solid var(--border);
-  background: var(--raised);
-  border-radius: 5px;
-}
-.hyp-h { font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); padding-top: 2px; white-space: nowrap; }
-.hyp-body strong { font-size: 14px; font-weight: 600; color: var(--ink); display: block; margin-bottom: 3px; line-height: 1.35; }
-.hyp-body span { font-size: 12px; color: var(--ink-3); }
-.conf-badge {
-  font-size: 10px; font-weight: 700; padding: 3px 8px;
-  border-radius: 3px; white-space: nowrap; align-self: start;
-  border: 1px solid;
-}
-.conf-badge.high   { background: var(--teal-bg);   color: var(--teal);   border-color: var(--teal);   }
-.conf-badge.medium { background: var(--accent-bg);  color: var(--accent); border-color: var(--accent-dim); }
-.conf-badge.low    { background: var(--raised);     color: var(--ink-3);  border-color: var(--border); }
-
-/* ===== INTERVIEW GUIDE ===== */
-.guide-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px; }
-.guide-block {
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  overflow: hidden;
-}
-.guide-hd {
-  display: flex; align-items: center; gap: 14px;
-  padding: 14px 18px;
-  background: var(--raised);
-  border-bottom: 1px solid var(--border);
-}
-.guide-time { font-size: 11px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 44px; }
-.guide-title { font-size: 14px; font-weight: 700; }
-.guide-desc { font-size: 12px; color: var(--ink-3); margin-left: auto; }
-.guide-qs { padding: 14px 18px; display: flex; flex-direction: column; gap: 7px; }
-.guide-q {
-  font-size: 13px;
-  color: var(--ink-2);
-  padding-left: 16px;
-  position: relative;
-  line-height: 1.5;
-}
-.guide-q::before {
-  content: '—';
-  position: absolute;
-  left: 0;
-  color: var(--ink-3);
-}
-
-/* ===== NEXT STEPS ===== */
-.steps-list { display: flex; flex-direction: column; gap: 8px; }
-.step-item {
-  display: grid;
-  grid-template-columns: 28px 1fr auto;
-  gap: 14px;
-  align-items: start;
-  padding: 16px 18px;
-  border: 1px solid var(--border);
-  background: var(--raised);
-  border-radius: 5px;
-}
-.step-n { font-size: 12px; font-weight: 800; color: var(--ink-3); font-variant-numeric: tabular-nums; padding-top: 2px; }
-.step-body h3 { font-size: 14px; margin-bottom: 4px; }
-.step-body p  { font-size: 12.5px; color: var(--ink-3); line-height: 1.45; }
-.step-tag {
-  font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-  padding: 3px 8px; border-radius: 3px; white-space: nowrap; align-self: start;
-  border: 1px solid;
-}
-.step-tag.now  { background: var(--accent-bg);  color: var(--accent); border-color: var(--accent-dim); }
-.step-tag.soon { background: var(--teal-bg);    color: var(--teal);   border-color: var(--teal); }
-.step-tag.later{ background: var(--raised);     color: var(--ink-3);  border-color: var(--border); }
-
-/* ===== BLOCKQUOTE ===== */
-blockquote {
-  border-left: 3px solid var(--accent);
-  padding: 14px 18px;
-  margin: 20px 0;
-  background: var(--accent-bg);
-  border-radius: 0 5px 5px 0;
-}
-blockquote p { font-style: italic; font-size: 14.5px; color: var(--ink); }
-blockquote cite { font-size: 12px; color: var(--ink-3); font-style: normal; display: block; margin-top: 6px; }
-
-/* ===== INLINE NOTE ===== */
-.note {
-  font-size: 12px;
-  color: var(--ink-3);
-  background: var(--raised);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 10px 14px;
-  margin-top: 16px;
-}
-
-/* ===== FOOTER ===== */
-.footer {
-  padding: 40px 28px;
-  text-align: center;
-}
-.footer p { font-size: 12px; color: var(--ink-3); }
-
-/* ===== RESPONSIVE ===== */
-@media (max-width: 580px) {
-  .hero { padding: 52px 20px 48px; }
-  .container { padding: 0 20px; }
-  section { padding: 44px 0; }
-  .jtbd-item { grid-template-columns: 22px 1fr; }
-  .bar-wrap { display: none; }
-  .step-item { grid-template-columns: 24px 1fr; }
-  .step-tag { display: none; }
-  .hyp-item { grid-template-columns: 1fr; }
-  .hyp-h { display: none; }
-  .conf-badge { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
+    @media (max-width: 580px) {
+      .q-item { grid-template-columns: 1fr; }
+      .q-badge { display: none; }
+    }
 </style>
 </head>
 <body>
 
-<!-- BACKGROUND CANVAS -->
 <canvas id="bg-canvas"></canvas>
 
-<!-- ===== HERO ===== -->
 <header class="hero">
   <div class="hero-inner">
     <div class="eyebrow-row">
-      <span class="chip accent">Idea Validation</span>
+      <span class="chip">Idea Validation</span>
       <span class="chip">SaaS · EdTech · Indonesia</span>
-      <span class="chip teal">Verdict: Strong Signal</span>
+      <span class="chip warn">Market exists. Execution is the real question.</span>
     </div>
 
-    <h1>Is there a <mark>real market</mark> for an online question bank &amp; mock exam platform?</h1>
+    <h1>Honest assessment of the Bank Soal &amp; Try Out idea</h1>
 
     <p class="hero-sub">
-      A structured research brief analyzing market opportunity, competitive gaps, user jobs-to-be-done, and key hypotheses for the SaaS Bank Soal &amp; Tryout MVP targeting Indonesian students.
+      Based on PRD Final MVP V1.1. This is not a pitch deck. It maps what's verifiably true, what's assumed, and what could kill the product — so you can make a clear-eyed decision about what to build and when.
     </p>
 
     <div class="hero-meta">
@@ -615,105 +214,155 @@ blockquote cite { font-size: 12px; color: var(--ink-3); font-style: normal; disp
         <span class="meta-value">Bank Soal &amp; Simulasi Try Out</span>
       </div>
       <div class="meta-item">
-        <span class="meta-label">Document</span>
-        <span class="meta-value">PRD Final MVP V1.1</span>
+        <span class="meta-label">Initial Categories</span>
+        <span class="meta-value">Masuk SMP · Masuk PTN (UTBK)</span>
       </div>
       <div class="meta-item">
-        <span class="meta-label">Research Date</span>
+        <span class="meta-label">Assessment Date</span>
         <span class="meta-value">July 2026</span>
       </div>
       <div class="meta-item">
-        <span class="meta-label">Initial Categories</span>
-        <span class="meta-value">Masuk SMP · Masuk PTN</span>
+        <span class="meta-label">Based On</span>
+        <span class="meta-value">Desk research + PRD analysis</span>
       </div>
     </div>
   </div>
 </header>
 
-<!-- ===== EXECUTIVE SUMMARY ===== -->
+<!-- BOTTOM LINE UP FRONT -->
 <section>
   <div class="container">
-    <p class="sec-label">Executive Summary</p>
-    <h2>The short answer: build it — with clear focus.</h2>
+    <p class="sec-label">Bottom Line</p>
+    <h2>The market is real. The competition is serious. The content problem is hard.</h2>
     <p class="sec-intro">
-      Indonesia has a structurally large, recurring demand for exam preparation. The question isn't whether a market exists — it does, and it's proven. The question is whether there's a gap worth occupying. There is. Most incumbents are full learning platforms, not specialized simulation engines.
+      The demand for exam prep in Indonesia is large and structurally recurring. But the market is not empty — it has well-funded incumbents with millions of users. Your product's technical differentiation (non-repeat logic, stimulus grouping, difficulty composition) is genuinely better-designed than what exists. Whether that matters to users enough to switch is an open question nobody has answered yet.
     </p>
 
-    <div class="verdict-grid">
-      <div class="verdict-card go">
-        <span class="verdict-icon">✓</span>
-        <h3>Massive recurring demand</h3>
-        <p>Millions of Indonesian students face high-stakes exams every year with no signs of slowdown. SNBT/UTBK alone draws 4M+ annual takers.</p>
+    <div class="verdict-strip">
+      <div class="vc go">
+        <div class="vc-label">Confirmed</div>
+        <h3>The demand is real and large</h3>
+        <p>Millions of students face high-stakes exams annually. Existing spend on bimbel and prep apps proves willingness to pay.</p>
       </div>
-      <div class="verdict-card go">
-        <span class="verdict-icon">✓</span>
-        <h3>Competitive gap is real</h3>
-        <p>No incumbent offers truly controlled randomization, stimulus-grouping integrity, or practice-to-tryout question exclusion at the depth your PRD specifies.</p>
+      <div class="vc go">
+        <div class="vc-label">Confirmed</div>
+        <h3>A technical gap exists</h3>
+        <p>No current platform implements controlled randomization with exposure tracking and stimulus grouping at the depth your PRD specifies.</p>
       </div>
-      <div class="verdict-card warn">
-        <span class="verdict-icon">!</span>
-        <h3>Content is the chicken-and-egg risk</h3>
-        <p>A question bank with too few questions won't demonstrate the non-repeat and randomization features that differentiate you. Seeding quality content early is critical.</p>
+      <div class="vc warn">
+        <div class="vc-label">Unknown</div>
+        <h3>Do users care about that gap?</h3>
+        <p>Students complain about question repetition, but it's unclear if they'd switch platforms specifically for non-repeat logic versus switching for content quality, price, or UX.</p>
       </div>
-      <div class="verdict-card warn">
-        <span class="verdict-icon">!</span>
-        <h3>Distribution without content marketing is hard</h3>
-        <p>Ruangguru and Quipper dominate organic SEO. You'll need a go-to-market wedge — a school partnership, a tryout event, or community play.</p>
+      <div class="vc stop">
+        <div class="vc-label">Hard Constraint</div>
+        <h3>Content is a prerequisite, not a feature</h3>
+        <p>The product is useless without a large, high-quality question bank. This is expensive and slow to build and must come before users, not after.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== MARKET OPPORTUNITY ===== -->
+<!-- WHAT IS ACTUALLY TRUE -->
 <section>
   <div class="container">
-    <p class="sec-label">Market Opportunity</p>
-    <h2>The numbers are hard to ignore.</h2>
+    <p class="sec-label">What the Numbers Say</p>
+    <h2>The market context, stated plainly.</h2>
     <p class="sec-intro">
-      Indonesia's exam culture is structural and recurring — not a fad. Each annual cohort of students represents a fresh wave of highly motivated, price-sensitive buyers who will pay for anything that gives them an edge.
+      These are verifiable facts about the environment you're entering.
     </p>
 
     <div class="stat-band">
       <div class="stat-cell">
-        <span class="stat-number a">4M+</span>
-        <span class="stat-label">SNBT/UTBK takers per year competing for ~600K university seats</span>
+        <span class="stat-n a">4M+</span>
+        <span class="stat-l">SNBT/UTBK takers per year. Only ~600K seats available at state universities.</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-number t">3.7M</span>
-        <span class="stat-label">Students entering SMP annually — your second initial category</span>
+        <span class="stat-n i">~15%</span>
+        <span class="stat-l">Average acceptance rate at desirable state universities. Competition is structurally intense and unlikely to ease.</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-number a">~15%</span>
-        <span class="stat-label">Average acceptance rate to top state universities — intense competition</span>
+        <span class="stat-n r">30M+</span>
+        <span class="stat-l">Ruangguru's registered users. They have brand recognition, deep content, and an established subscription base you're competing against for attention.</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-number t">$2.4B</span>
-        <span class="stat-label">Indonesia EdTech market projected size by 2027 (RedSeer)</span>
+        <span class="stat-n a">Rp 0</span>
+        <span class="stat-l">Cost to access Tryout.id, Zenius free tier, and multiple Telegram PDF packs. Your free alternative is already abundant.</span>
       </div>
       <div class="stat-cell">
-        <span class="stat-number i">270M</span>
-        <span class="stat-label">Population, with 34% under age 19 — your core demographic</span>
+        <span class="stat-n i">Manual</span>
+        <span class="stat-l">Your entire payment flow in MVP. Admin manually extends subscriptions. This does not scale past ~50 paying users without breaking.</span>
       </div>
     </div>
 
-    <blockquote>
-      <p>"Saya harus latihan banyak soal karena saingannya jutaan orang. Kalau tidak rutin tryout, rasa percaya dirinya tidak ada."</p>
-      <cite>— Representative voice from UTBK aspirant communities (Quora ID, Facebook groups, Reddit r/IndonesiaExam)</cite>
-    </blockquote>
-
-    <p>
-      The market is structurally recurring: a new cohort every year, the same high-stakes exams, the same anxiety. Parents in Indonesia allocate 10–20% of monthly income on supplemental education for test-prep-age children. The willingness-to-pay is already proven — bimbel (tutoring centers) capture billions annually from the same need.
-    </p>
+    <div class="fact-list">
+      <div class="fact ok">
+        <span class="fact-icon">+</span>
+        <div class="fact-body">
+          <strong>Exam prep spend in Indonesia is large and culturally entrenched</strong>
+          <span>Families allocate real money for bimbel, tutors, and printed tryout books. The product category has proven revenue — you are not creating demand from scratch.</span>
+        </div>
+      </div>
+      <div class="fact ok">
+        <span class="fact-icon">+</span>
+        <div class="fact-body">
+          <strong>UTBK format specifically demands stimulus-based question handling</strong>
+          <span>The actual exam uses long reading passages with multiple sub-questions. No digital platform handles this well. If you build it correctly, it's a legitimate functional advantage.</span>
+        </div>
+      </div>
+      <div class="fact ok">
+        <span class="fact-icon">+</span>
+        <div class="fact-body">
+          <strong>Organization/school mode is an underserved segment</strong>
+          <span>Bimbel centers and schools still manage tryouts with printed papers or crude Google Forms. A dedicated B2B tool could command higher prices with stickier retention. Your PRD delays this — but it may be the better initial wedge than B2C.</span>
+        </div>
+      </div>
+      <div class="fact bad">
+        <span class="fact-icon">−</span>
+        <div class="fact-body">
+          <strong>Ruangguru is not a weak competitor</strong>
+          <span>They have raised over $400M, employ hundreds of content creators, and have national brand awareness. Users who already pay for Ruangguru have low incentive to add a second subscription unless the experience is dramatically better in a way they feel immediately.</span>
+        </div>
+      </div>
+      <div class="fact bad">
+        <span class="fact-icon">−</span>
+        <div class="fact-body">
+          <strong>Exam prep is seasonal and time-limited</strong>
+          <span>Most students prepare intensely for 3–6 months before their exam, then churn. A 30-day free trial may cover nearly the entire preparation window for SMP applicants. Retention is structurally difficult in this category.</span>
+        </div>
+      </div>
+      <div class="fact bad">
+        <span class="fact-icon">−</span>
+        <div class="fact-body">
+          <strong>UTBK format changes annually</strong>
+          <span>BAN-PT and Kemendikbud revise question types and scoring rules. Every format change potentially invalidates a portion of your question bank and requires expensive content updates. This is an ongoing operational cost, not a one-time investment.</span>
+        </div>
+      </div>
+      <div class="fact neutral">
+        <span class="fact-icon">~</span>
+        <div class="fact-body">
+          <strong>The 30-day free trial model assumes enough questions exist to demonstrate value</strong>
+          <span>If you launch with 100–200 questions per subject, the non-repeat engine will exhaust fresh content within a few sessions. The trial will feel like a broken product, not a preview of the real one. This requires solving before any public promotion.</span>
+        </div>
+      </div>
+      <div class="fact neutral">
+        <span class="fact-icon">~</span>
+        <div class="fact-body">
+          <strong>Manual question input is a bottleneck by design</strong>
+          <span>Your PRD explicitly defers Excel import. Every question needs to be entered through the admin interface. At 500 questions per category × 2 categories, this is 1,000+ manual entries before launch. That is a significant pre-launch labor cost that needs planning now.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ===== COMPETITOR LANDSCAPE ===== -->
+<!-- COMPETITIVE REALITY -->
 <section>
   <div class="container">
-    <p class="sec-label">Competitive Landscape</p>
-    <h2>Where the incumbents leave gaps.</h2>
+    <p class="sec-label">Competitive Reality</p>
+    <h2>Who's already in this space and what they actually do.</h2>
     <p class="sec-intro">
-      The large players are <em>learning platforms</em> — video-first, curriculum-wide, generalist. None have built a best-in-class exam simulation engine with controlled randomization and exposure tracking. That's your opening.
+      The feature gap is real. The distribution gap is even larger. Having better randomization does not automatically translate into users.
     </p>
 
     <div class="table-wrap">
@@ -721,663 +370,371 @@ blockquote cite { font-size: 12px; color: var(--ink-3); font-style: normal; disp
         <thead>
           <tr>
             <th>Platform</th>
-            <th>Primary Focus</th>
-            <th>Tryout / Sim</th>
+            <th>Scale / Funding</th>
+            <th>Primary Job</th>
+            <th>Tryout Quality</th>
             <th>Stimulus Groups</th>
-            <th>Non-Repeat Logic</th>
-            <th>Difficulty Composition</th>
-            <th>Org / School Mode</th>
+            <th>Non-Repeat</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td class="name">Ruangguru</td>
-            <td class="focus">Video learning + quizzes, full curriculum</td>
-            <td><span class="dot part" title="Partial"></span> Basic</td>
+            <td>30M+ users, $400M+ raised</td>
+            <td>Video learning + quizzes</td>
+            <td><span class="dot part"></span> Basic</td>
             <td><span class="dot no"></span></td>
             <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot part" title="Partial"></span></td>
           </tr>
           <tr>
             <td class="name">Quipper</td>
-            <td class="focus">School LMS + video, Telkom-backed</td>
-            <td><span class="dot part" title="Partial"></span> Basic</td>
+            <td>Backed by Telkom, school-focused</td>
+            <td>School LMS + video</td>
+            <td><span class="dot part"></span> Basic</td>
             <td><span class="dot no"></span></td>
             <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot yes"></span></td>
           </tr>
           <tr>
             <td class="name">Zenius</td>
-            <td class="focus">Concept-based video, SMA focus</td>
-            <td><span class="dot part" title="Partial"></span> Limited</td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
-          </tr>
-          <tr>
-            <td class="name">Pahamify</td>
-            <td class="focus">Gamified video + quizzes (acquired by RG)</td>
-            <td><span class="dot part" title="Partial"></span> Basic</td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
+            <td>Reduced ops post-2022 layoffs</td>
+            <td>Concept-based video</td>
+            <td><span class="dot part"></span> Minimal</td>
             <td><span class="dot no"></span></td>
             <td><span class="dot no"></span></td>
           </tr>
           <tr>
             <td class="name">Tryout.id</td>
-            <td class="focus">Pure tryout platform, simpler UX</td>
+            <td>Small, narrow focus</td>
+            <td>Pure tryout platform</td>
             <td><span class="dot yes"></span> Core</td>
             <td><span class="dot no"></span></td>
             <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot part" title="Partial"></span></td>
           </tr>
           <tr>
-            <td class="name">Kampus Gratis</td>
-            <td class="focus">Government initiative, UTBK prep</td>
-            <td><span class="dot part" title="Partial"></span> Basic</td>
-            <td><span class="dot no"></span></td>
-            <td><span class="dot no"></span></td>
+            <td class="name">Telegram PDF packs</td>
+            <td>Zero cost, informal</td>
+            <td>Free soal sharing</td>
+            <td><span class="dot no"></span> None</td>
             <td><span class="dot no"></span></td>
             <td><span class="dot no"></span></td>
           </tr>
           <tr>
             <td class="name" style="color:var(--accent)">Your Product</td>
-            <td class="focus" style="color:var(--accent)">Simulation-first question bank SaaS</td>
-            <td><span class="dot yes"></span> Deep</td>
-            <td><span class="gap-tag">Gap</span></td>
-            <td><span class="gap-tag">Gap</span></td>
-            <td><span class="gap-tag">Gap</span></td>
-            <td><span class="gap-tag">Post-MVP</span></td>
+            <td style="color:var(--accent)">0 users today</td>
+            <td style="color:var(--accent)">Simulation-first platform</td>
+            <td><span class="dot yes"></span> Designed</td>
+            <td><span class="dot yes"></span></td>
+            <td><span class="dot yes"></span></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <p class="note">
-      <strong>Legend:</strong> <span class="dot yes" style="display:inline-block;vertical-align:middle"></span> Full support &nbsp; <span class="dot part" style="display:inline-block;vertical-align:middle"></span> Partial / basic &nbsp; <span class="dot no" style="display:inline-block;vertical-align:middle"></span> Not supported. Sources: public product reviews, App Store descriptions, community discussions (July 2026 assessment).
-    </p>
-  </div>
-</section>
-
-<!-- ===== USER PERSONAS ===== -->
-<section>
-  <div class="container">
-    <p class="sec-label">Target Users</p>
-    <h2>Three people you're building for.</h2>
-    <p class="sec-intro">
-      Your MVP targets public users — self-directed learners registering independently. These are the three archetypes you'll encounter most in your first 1,000 users.
-    </p>
-
-    <div class="persona-grid">
-      <div class="persona-card">
-        <div class="persona-top">
-          <div class="persona-avatar a1">RA</div>
-          <div>
-            <div class="persona-name">Rara, 17</div>
-            <div class="persona-role">SMA Kelas 12 — UTBK/SNBT Aspirant</div>
-          </div>
-        </div>
-        <div class="persona-bottom">
-          <div>
-            <div class="p-section-label">Situation</div>
-            <p>Wants to enter Universitas Indonesia, Faculty of Medicine. Competing against 300K+ for 200 seats. Has 8 months to prepare.</p>
-          </div>
-          <div>
-            <div class="p-section-label">What she needs</div>
-            <p>Realistic timed simulations that match actual UTBK format — including stimulus-based reading passages. Needs variety so she doesn't memorize specific questions.</p>
-          </div>
-          <div>
-            <div class="p-section-label">Current behavior</div>
-            <p>Uses 3 different apps, none fully satisfying. Pays for Ruangguru but finds the tryout module too simple. Joins Telegram groups sharing PDF tryout packs.</p>
-          </div>
-          <div>
-            <div class="p-section-label">Key frustration</div>
-            <p>"Soalnya sering diulang. Jadi saya hafal jawabannya, bukan ngerti materinya."</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="persona-card">
-        <div class="persona-top">
-          <div class="persona-avatar a2">BF</div>
-          <div>
-            <div class="persona-name">Bima, 12</div>
-            <div class="persona-role">SD Kelas 6 — SMP Entrance Prep</div>
-          </div>
-        </div>
-        <div class="persona-bottom">
-          <div>
-            <div class="p-section-label">Situation</div>
-            <p>Parents want him in a top SMP (e.g., SMP 1 Bandung). The school has competitive entrance. Parents are paying for offline bimbel twice a week.</p>
-          </div>
-          <div>
-            <div class="p-section-label">What he (and parents) need</div>
-            <p>Practice sets that closely match real entrance exam format. Clear scoring and progress tracking. Available for use independently at home.</p>
-          </div>
-          <div>
-            <div class="p-section-label">Decision maker</div>
-            <p>It's actually his <strong>parents</strong> who discover and pay. Ibu Dewi (38, works in banking) will subscribe if she trusts the content and UX.</p>
-          </div>
-          <div>
-            <div class="p-section-label">Key frustration</div>
-            <p>Offline tryout packs from bimbel are expensive and not re-usable. Free apps have too many ads and poor question quality.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="persona-card">
-        <div class="persona-top">
-          <div class="persona-avatar a3">DS</div>
-          <div>
-            <div class="persona-name">Dewi, 38</div>
-            <div class="persona-role">Parent — Decision Maker &amp; Payer</div>
-          </div>
-        </div>
-        <div class="persona-bottom">
-          <div>
-            <div class="p-section-label">Situation</div>
-            <p>Has Bima in the household. Also has a niece in kelas 11 preparing for UTBK. She manages the family's educational spend and actively researches apps.</p>
-          </div>
-          <div>
-            <div class="p-section-label">What she needs</div>
-            <p>Trust signals: content quality, clear progress metrics, and a platform that looks credible. Will pay Rp 50–150K/month if convinced it's better than free alternatives.</p>
-          </div>
-          <div>
-            <div class="p-section-label">Discovery channel</div>
-            <p>WhatsApp parenting groups, Google search "tryout online masuk SMP", mom influencer reels on TikTok and Instagram.</p>
-          </div>
-          <div>
-            <div class="p-section-label">Key frustration</div>
-            <p>Can't tell if a platform's questions are high-quality or just recycled old exams. Wants to see sample questions before committing to subscribe.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== JOBS TO BE DONE ===== -->
-<section>
-  <div class="container">
-    <p class="sec-label">Jobs to Be Done</p>
-    <h2>What are people hiring this product to do?</h2>
-    <p class="sec-intro">
-      Beyond features, here are the real functional and emotional jobs users are trying to accomplish — ranked by estimated frequency and urgency based on community listening.
-    </p>
-
-    <div class="jtbd-list">
-      <div class="jtbd-item">
-        <span class="jtbd-rank">01</span>
-        <div class="jtbd-body">
-          <strong>Feel confident I'm well-prepared before the real exam</strong>
-          <span>Functional: simulate realistic exam conditions. Emotional: reduce anxiety, build conviction.</span>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-track"><div class="bar-fill" style="width:95%"></div></div>
-          <span class="bar-val">95%</span>
-        </div>
-      </div>
-      <div class="jtbd-item">
-        <span class="jtbd-rank">02</span>
-        <div class="jtbd-body">
-          <strong>Find out what I still don't know, without wasting time on what I already do</strong>
-          <span>Functional: exposure-tracked, non-repeat questions surface genuine weak areas.</span>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
-          <span class="bar-val">88%</span>
-        </div>
-      </div>
-      <div class="jtbd-item">
-        <span class="jtbd-rank">03</span>
-        <div class="jtbd-body">
-          <strong>Practice with questions that match the actual exam format exactly</strong>
-          <span>Functional: stimulus/narrative questions, section structure, time pressure — just like UTBK or tes masuk SMP.</span>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-track"><div class="bar-fill" style="width:85%"></div></div>
-          <span class="bar-val">85%</span>
-        </div>
-      </div>
-      <div class="jtbd-item">
-        <span class="jtbd-rank">04</span>
-        <div class="jtbd-body">
-          <strong>Understand why my wrong answers were wrong</strong>
-          <span>Functional: detailed answer explanations (pembahasan) immediately after submit.</span>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-track"><div class="bar-fill" style="width:80%"></div></div>
-          <span class="bar-val">80%</span>
-        </div>
-      </div>
-      <div class="jtbd-item">
-        <span class="jtbd-rank">05</span>
-        <div class="jtbd-body">
-          <strong>See where I stand relative to other students</strong>
-          <span>Functional: leaderboard or percentile score. Emotional: benchmark readiness, stay motivated.</span>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-track"><div class="bar-fill" style="width:68%"></div></div>
-          <span class="bar-val">68%</span>
-        </div>
-      </div>
-      <div class="jtbd-item">
-        <span class="jtbd-rank">06</span>
-        <div class="jtbd-body">
-          <strong>Show parents that preparation is happening</strong>
-          <span>Functional: score history, attempt count, improvement over time — visible to parent/payer.</span>
-        </div>
-        <div class="bar-wrap">
-          <div class="bar-track"><div class="bar-fill" style="width:55%"></div></div>
-          <span class="bar-val">55%</span>
-        </div>
-      </div>
-    </div>
-
-    <p class="note">
-      Confidence ratings estimated from community listening across Facebook groups (Tryout UTBK, Masuk PTN Impian), Reddit r/indonesia, and Quora Indonesia exam threads. Not from primary interviews — validate with the research plan below.
-    </p>
-  </div>
-</section>
-
-<!-- ===== PAIN POINTS ===== -->
-<section>
-  <div class="container">
-    <p class="sec-label">Pain Points Analysis</p>
-    <h2>Where current solutions fall short.</h2>
-    <p class="sec-intro">
-      These are the specific failure modes users report with existing platforms — your product needs to directly address the high-severity ones on day one.
-    </p>
-
-    <div class="pain-grid">
-      <div class="pain-card h">
-        <div class="pain-sev">High Severity</div>
-        <h3>Question repetition destroys validity</h3>
-        <p>Students memorize answers rather than understanding. By the 3rd tryout on the same platform, scores inflate artificially. Your non-repeat engine directly solves this.</p>
-      </div>
-      <div class="pain-card h">
-        <div class="pain-sev">High Severity</div>
-        <h3>Stimulus/narrative questions handled badly</h3>
-        <p>UTBK has long reading passages with 5–7 sub-questions. Most platforms treat them as unrelated single questions, destroying context. Students get confused mid-session.</p>
-      </div>
-      <div class="pain-card h">
-        <div class="pain-sev">High Severity</div>
-        <h3>Tryout quality is inconsistent</h3>
-        <p>Free platforms are filled with poorly written, unvalidated questions. Parents can't distinguish quality. Trust is a huge unsolved problem in this market.</p>
-      </div>
-      <div class="pain-card m">
-        <div class="pain-sev">Medium Severity</div>
-        <h3>No separation between practice and tryout</h3>
-        <p>Students who practice with a platform's question bank then take that platform's tryout — seeing the same questions again. Ruins exam simulation validity.</p>
-      </div>
-      <div class="pain-card m">
-        <div class="pain-sev">Medium Severity</div>
-        <h3>Too much content, not enough simulation</h3>
-        <p>Large platforms overwhelm students with video courses. Students who know what to study want drills and simulations, not lectures. There's no "just give me tryout mode."</p>
-      </div>
-      <div class="pain-card m">
-        <div class="pain-sev">Medium Severity</div>
-        <h3>Difficulty is random, not composed</h3>
-        <p>Most platforms serve random questions. Students can get an unusually easy or hard set by chance, making score comparisons meaningless between sessions.</p>
-      </div>
-      <div class="pain-card l">
-        <div class="pain-sev">Lower Severity</div>
-        <h3>No school/bimbel integration</h3>
-        <p>Teachers at bimbel centers assign tryouts via PDF printouts. Digital management of group tryouts is almost nonexistent for smaller institutions.</p>
-      </div>
-      <div class="pain-card l">
-        <div class="pain-sev">Lower Severity</div>
-        <h3>Price is prohibitive for free-tier students</h3>
-        <p>Ruangguru premium is Rp 600K–900K/month. Students in tier-2/3 cities find this too expensive. A Rp 50–100K entry point would unlock a large segment.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== VALIDATION VERDICT ===== -->
-<section>
-  <div class="container">
-    <p class="sec-label">Validation Verdict</p>
-    <h2>Where does this idea stand?</h2>
-
-    <div class="verdict-hero">
-      <div class="verd-eyebrow">Overall Idea Assessment</div>
-      <div class="verd-word">Build It</div>
-      <p class="verd-sub">
-        The market is large and proven. The competitive gap is real and specific. The problem being solved (simulation validity, non-repeat logic, stimulus integrity) is genuine and undersolved. The main risks are executional — content seeding and go-to-market — not market-existential.
-      </p>
-      <div class="score-band">
-        <div class="score-cell">
-          <div class="score-val t">9/10</div>
-          <div class="score-name">Market Size</div>
-        </div>
-        <div class="score-cell">
-          <div class="score-val t">8/10</div>
-          <div class="score-name">Problem Severity</div>
-        </div>
-        <div class="score-cell">
-          <div class="score-val a">7/10</div>
-          <div class="score-name">Competitive Gap</div>
-        </div>
-        <div class="score-cell">
-          <div class="score-val a">6/10</div>
-          <div class="score-name">Content Readiness</div>
-        </div>
-        <div class="score-cell">
-          <div class="score-val a">6/10</div>
-          <div class="score-name">Distribution Path</div>
-        </div>
-        <div class="score-cell">
-          <div class="score-val t">8/10</div>
-          <div class="score-name">WTP Evidence</div>
-        </div>
-      </div>
-    </div>
-
     <p>
-      The weaker scores on <strong>Content Readiness</strong> and <strong>Distribution Path</strong> are the critical risks to address before and alongside development. A technically excellent product with 50 questions won't demonstrate its non-repeat engine. Aim for at least 500 high-quality questions per initial category before any public launch.
+      The feature column looks favorable. But feature comparisons are not why users switch products. Users stay on platforms they already trust, already have data on, and that their friends use. You need a reason compelling enough to make someone create a new account, re-enter their information, and give up their existing progress history.
+    </p>
+    <p style="margin-top:12px;">
+      Tryout.id is the most direct competitor because it has the same core job. Look at why students use it and where they leave — that's your most useful competitive intelligence.
     </p>
   </div>
 </section>
 
-<!-- ===== KEY HYPOTHESES ===== -->
+<!-- WHAT IS NOT KNOWN -->
 <section>
   <div class="container">
-    <p class="sec-label">Research Hypotheses</p>
-    <h2>What needs to be validated, and how confident are we?</h2>
+    <p class="sec-label">What You Don't Know Yet</p>
+    <h2>Critical assumptions that have not been validated.</h2>
     <p class="sec-intro">
-      These are the critical assumptions your MVP is built on. Before investing in production-scale development, run a lightweight research sprint to pressure-test the most uncertain ones.
+      The PRD is well-structured, but it was written from the builder's perspective. These are the questions that users need to answer before the product decisions are fully grounded.
     </p>
 
-    <div class="hyp-list">
-      <div class="hyp-item">
-        <span class="hyp-h">H-01</span>
-        <div class="hyp-body">
-          <strong>Students will pay Rp 50–100K/month for a dedicated tryout platform with a large, non-repeating question bank.</strong>
-          <span>Key: the price point is affordable AND the non-repeat feature is perceived as genuinely valuable.</span>
+    <div class="q-list">
+      <div class="q-item">
+        <div>
+          <strong>Will students pay separately for a tryout-only platform when they already pay for Ruangguru?</strong>
+          <p>Most target users are already subscribed to or aware of an existing platform. The ask is a second subscription or a switch. Neither is trivial. Price alone won't answer this — the perceived gap in quality needs to be demonstrably felt.</p>
         </div>
-        <span class="conf-badge medium">Assumed — Validate</span>
+        <span class="q-badge unk">Unknown</span>
       </div>
-      <div class="hyp-item">
-        <span class="hyp-h">H-02</span>
-        <div class="hyp-body">
-          <strong>Students are actively frustrated that questions repeat across sessions on current platforms.</strong>
-          <span>This is the core product insight. If it's not a live pain, the differentiation story weakens significantly.</span>
+      <div class="q-item">
+        <div>
+          <strong>Do students consciously notice and care about question repetition?</strong>
+          <p>Students complain about it in forums, but frustration in forums doesn't reliably predict behavior. Someone frustrated about repetition might still not switch platforms because switching costs are higher than the frustration. This needs to be tested directly.</p>
         </div>
-        <span class="conf-badge high">High Confidence</span>
+        <span class="q-badge unk">Unknown</span>
       </div>
-      <div class="hyp-item">
-        <span class="hyp-h">H-03</span>
-        <div class="hyp-body">
-          <strong>Parents (not students) are the primary paying decision-makers in the SMP preparation segment.</strong>
-          <span>If true, marketing and trust-building should target parents, not the 11–12 year olds using the product.</span>
+      <div class="q-item">
+        <div>
+          <strong>What is the actual price ceiling for this segment?</strong>
+          <p>Rp 79–99K/month is the range assumed in the PRD narrative, but it hasn't been tested. Ruangguru charges Rp 600K–900K/month and has users. The real question is not whether students will pay this price, but whether the product at this price is more compelling than the free alternatives.</p>
         </div>
-        <span class="conf-badge high">High Confidence</span>
+        <span class="q-badge unk">Unknown</span>
       </div>
-      <div class="hyp-item">
-        <span class="hyp-h">H-04</span>
-        <div class="hyp-body">
-          <strong>The 30-day free trial is sufficient for students to experience the value and convert to paid.</strong>
-          <span>Students who are only preparing for 3–4 months may consume the entire trial window without ever needing to pay.</span>
+      <div class="q-item">
+        <div>
+          <strong>Does the 30-day trial cover the entire relevant prep window?</strong>
+          <p>SMP applicants typically prepare for 2–3 months. A student who signs up in October for a December exam may complete their entire preparation cycle within the free trial. If a large portion of users never need to convert, the subscription model breaks.</p>
         </div>
-        <span class="conf-badge low">Uncertain — Validate</span>
+        <span class="q-badge unk">Unknown</span>
       </div>
-      <div class="hyp-item">
-        <span class="hyp-h">H-05</span>
-        <div class="hyp-body">
-          <strong>Stimulus/narrative question grouping is perceived as meaningfully better by students who've tried both formats.</strong>
-          <span>This is a technical feature — students may not consciously articulate the difference, but feel it.</span>
+      <div class="q-item">
+        <div>
+          <strong>How many questions are enough to make the non-repeat feature feel real?</strong>
+          <p>The product's core claim depends on a deep question bank. A student doing one 60-question tryout per week needs 240 fresh questions per month per subject. With 4 subjects and 3 difficulty tiers, "enough" is probably 1,500–2,000 questions per category minimum. Do you have a plan to get there before launch?</p>
         </div>
-        <span class="conf-badge medium">Likely True — Confirm</span>
+        <span class="q-badge unk">Unknown</span>
       </div>
-      <div class="hyp-item">
-        <span class="hyp-h">H-06</span>
-        <div class="hyp-body">
-          <strong>Bimbel centers and small schools are underserved digitally and willing to pay for an organization mode.</strong>
-          <span>Validates the post-MVP growth path into the institutional market. Not required for MVP, but critical for Series A narrative.</span>
+      <div class="q-item">
+        <div>
+          <strong>Who is the actual first paying customer — student, parent, or bimbel?</strong>
+          <p>The PRD targets public users (students), but parents pay for SMP prep and bimbel owners might pay for group features. These are three different marketing messages, three different acquisition channels, and potentially three different product priorities. This decision needs to be made before you build the onboarding flow.</p>
         </div>
-        <span class="conf-badge medium">Assumed — Validate Later</span>
+        <span class="q-badge partial">Partially Assumed</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== RESEARCH PLAN ===== -->
+<!-- REAL RISKS -->
+<section>
+  <div class="container">
+    <p class="sec-label">Honest Risk Assessment</p>
+    <h2>What could actually kill this product.</h2>
+    <p class="sec-intro">
+      These are not edge cases. Each one has killed similar products in this category.
+    </p>
+
+    <div class="risk-list">
+      <div class="risk h">
+        <div class="risk-sev">High — Likely to hit</div>
+        <h3>You launch with insufficient content and the core feature doesn't work</h3>
+        <p>Non-repeat logic only impresses users when the pool is deep enough that they never hit the bottom. If a student does 3 tryout sessions and sees repeated questions, the product's main differentiator has failed in practice. The perception damage from that first impression is hard to recover from. You need a minimum viable question bank before you promote to a single user — not as part of development, but as a precondition for development.</p>
+      </div>
+      <div class="risk h">
+        <div class="risk-sev">High — Common trap</div>
+        <h3>The manual subscription model creates a support ceiling</h3>
+        <p>Your MVP delegates payment to admin-managed manual top-ups. This works for 10–20 users. At 100 users, admin is spending hours per week on subscription management. At 500 users, it breaks entirely. If the product gets any traction, you will need a payment gateway faster than the PRD timeline assumes. Plan the integration date now, not when you hit the wall.</p>
+      </div>
+      <div class="risk h">
+        <div class="risk-sev">High — Structural</div>
+        <h3>Seasonal churn makes subscription economics difficult</h3>
+        <p>Exam prep has a natural end date. A student who passes their exam stops needing your product. New student cohorts arrive on a fixed annual cycle (UTBK is once a year; SMP entrance is mostly May–June). Building a sustainable subscription business on a seasonally churning user base requires either extremely low CAC, a very high conversion rate from trial, or expanding to new user categories faster than existing ones churn. None of these are easy.</p>
+      </div>
+      <div class="risk m">
+        <div class="risk-sev">Medium — Manageable with planning</div>
+        <h3>Content quality is subjective and hard to defend</h3>
+        <p>Question accuracy, correct answer keys, and explanation quality are things users notice and discuss publicly. One viral post about a wrong answer key can damage trust significantly. You need an internal editorial and review process before any question goes live — not just status flags in the admin panel.</p>
+      </div>
+      <div class="risk m">
+        <div class="risk-sev">Medium — Depends on execution</div>
+        <h3>Discovery is entirely unsolved in the PRD</h3>
+        <p>The PRD covers what to build but says nothing about how users will find the product. Organic search is dominated by Ruangguru and Zenius for every relevant keyword. Paid ads are expensive and competitive. Without a clear acquisition channel — a community partnership, a school pilot, a referral mechanic, a tryout event — the product launches into silence regardless of how well it's built.</p>
+      </div>
+      <div class="risk m">
+        <div class="risk-sev">Medium — Watch closely</div>
+        <h3>UTBK format changes can invalidate significant content investment</h3>
+        <p>BAN-PT has changed the UTBK structure and scoring multiple times. In 2023, the test was restructured from SBMPTN. Any investment in question content tied to the current format is at partial risk of deprecation in any given year. Building a content pipeline that can update quickly is as important as building the initial bank.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT GOING TO MARKET LOOKS LIKE -->
+<section>
+  <div class="container">
+    <p class="sec-label">Go-to-Market Reality</p>
+    <h2>How the first 100 users actually arrive.</h2>
+    <p class="sec-intro">
+      The PRD is silent on distribution. Here's what's likely to work versus what won't.
+    </p>
+
+    <div class="fact-list">
+      <div class="fact bad">
+        <span class="fact-icon">✕</span>
+        <div class="fact-body">
+          <strong>Organic SEO will not work at launch</strong>
+          <span>Every relevant keyword — "tryout UTBK online", "soal masuk SMP", "latihan soal SNBT" — is dominated by Ruangguru, Zenius, and Kompas content with years of domain authority. You will not appear on page 1 for these terms within the first year without significant SEO investment.</span>
+        </div>
+      </div>
+      <div class="fact bad">
+        <span class="fact-icon">✕</span>
+        <div class="fact-body">
+          <strong>Paid ads are expensive in this category</strong>
+          <span>Ruangguru and Quipper are active on Google and Meta ads. CPCs for education-intent keywords in Indonesia are not cheap. Without a strong conversion rate and LTV, paid acquisition will burn money before it builds a user base.</span>
+        </div>
+      </div>
+      <div class="fact ok">
+        <span class="fact-icon">✓</span>
+        <div class="fact-body">
+          <strong>Community seeding is probably the most viable first channel</strong>
+          <span>Facebook groups like "Lolos SNBT", "Persiapan UTBK", and parenting WhatsApp groups are where target users already gather and share resources. Offering a free tryout event or free early access within these communities is low-cost and targeted. The risk is that without enough content, early users churn immediately.</span>
+        </div>
+      </div>
+      <div class="fact ok">
+        <span class="fact-icon">✓</span>
+        <div class="fact-body">
+          <strong>A bimbel partnership pilot could solve both distribution and content feedback simultaneously</strong>
+          <span>Approaching 3–5 small-to-medium bimbel centers with a free organizational access offer gets you real users, real feedback on question quality, and a credible reference customer — before you spend anything on B2C marketing. It also validates the post-MVP organization mode your PRD has already partially designed.</span>
+        </div>
+      </div>
+      <div class="fact neutral">
+        <span class="fact-icon">~</span>
+        <div class="fact-body">
+          <strong>A public "Tryout Nasional Gratis" event could generate early attention</strong>
+          <span>A live, scheduled, free national tryout — promoted on social media — can generate signups and press mentions if promoted correctly. The risk: if the platform experiences issues during the event, it damages credibility at the worst possible moment. Only viable after the product is stable and content is sufficient.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERVIEW GUIDE -->
 <section>
   <div class="container">
     <p class="sec-label">Research Plan</p>
-    <h2>How to validate before you build — or as you build.</h2>
+    <h2>The 5 questions that matter most right now.</h2>
     <p class="sec-intro">
-      Given the PRD is already written and development is imminent, the goal isn't exploratory research but targeted validation of the highest-risk hypotheses. A lean 3-week sprint can substantially de-risk key bets.
+      Before committing to full development, 6–8 conversations with real students and parents would substantially de-risk the unknowns above. This guide focuses only on the questions whose answers would change a product or pricing decision.
     </p>
-
-    <div class="stat-band" style="margin-bottom: 36px;">
-      <div class="stat-cell">
-        <span class="stat-number a">6–8</span>
-        <span class="stat-label">Qualitative interviews with SMA/SD students and parents</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-number t">200+</span>
-        <span class="stat-label">Survey responses for WTP and feature prioritization</span>
-      </div>
-      <div class="stat-cell">
-        <span class="stat-number i">3wk</span>
-        <span class="stat-label">Recommended timeline for initial validation sprint</span>
-      </div>
-    </div>
-
-    <h3 style="margin-bottom: 16px; font-size: 15px;">Interview Discussion Guide (45 minutes)</h3>
 
     <div class="guide-list">
       <div class="guide-block">
         <div class="guide-hd">
-          <span class="guide-time">5 min</span>
-          <span class="guide-title">Warm-up &amp; Context</span>
-          <span class="guide-desc">Build rapport</span>
+          <span class="guide-time">10 min</span>
+          <span class="guide-title">Current behavior — what they actually do today</span>
         </div>
         <div class="guide-qs">
-          <div class="guide-q">Ceritakan sedikit tentang kamu — kelas berapa, dan ada ujian/seleksi apa yang sedang kamu persiapkan sekarang?</div>
-          <div class="guide-q">Sejak kapan kamu mulai belajar untuk ujian ini, dan apa yang membuat kamu mulai serius mempersiapkan diri?</div>
-          <div class="guide-q">Bagaimana perasaanmu saat ini — seberapa siap kamu merasa menghadapi ujian tersebut?</div>
+          <div class="guide-q">Ceritakan rutinitas persiapan ujian kamu dalam sebulan terakhir. Apa yang rutin dilakukan, dan apa yang tidak?</div>
+          <div class="guide-q">Platform atau sumber mana yang paling sering dipakai? Kenapa yang itu, bukan yang lain?</div>
+          <div class="guide-q">Apakah sekarang kamu bayar untuk sesuatu terkait persiapan ujian ini — aplikasi, bimbel, buku? Berapa totalnya per bulan?</div>
         </div>
       </div>
-
       <div class="guide-block">
         <div class="guide-hd">
           <span class="guide-time">10 min</span>
-          <span class="guide-title">Current Behavior Exploration</span>
-          <span class="guide-desc">Understand their ecosystem</span>
+          <span class="guide-title">Frustrations — what's actually broken for them</span>
         </div>
         <div class="guide-qs">
-          <div class="guide-q">Ceritakan rutinitas belajar kamu dalam seminggu terakhir. Aplikasi apa saja yang kamu pakai, dan berapa lama?</div>
-          <div class="guide-q">Kalau kamu melakukan tryout online, biasanya di platform mana? Apa yang kamu suka dan tidak suka dari platform itu?</div>
-          <div class="guide-q">Pernah nggak kamu sadar bahwa soal tryout yang kamu kerjakan hari ini mirip atau sama dengan yang pernah kamu kerjakan sebelumnya? Bagaimana perasaanmu?</div>
-          <div class="guide-q">Seberapa sering kamu merasa skor tryout kamu sudah mencerminkan kemampuan sebenarnya?</div>
+          <div class="guide-q">Apa yang paling mengganggu dari cara kamu belajar sekarang? Bukan jawaban yang sopan — apa yang benar-benar bikin frustrasi?</div>
+          <div class="guide-q">Pernah nggak kamu mengerjakan tryout online dan sadar soalnya sudah pernah kamu lihat sebelumnya? Apa reaksimu saat itu?</div>
+          <div class="guide-q">Kalau kamu bisa menghapus satu hal dari pengalaman tryout online kamu sekarang, apa yang akan dihapus?</div>
         </div>
       </div>
-
-      <div class="guide-block">
-        <div class="guide-hd">
-          <span class="guide-time">15 min</span>
-          <span class="guide-title">Deep Dive on Pain &amp; Desire</span>
-          <span class="guide-desc">Surface the real frustrations</span>
-        </div>
-        <div class="guide-qs">
-          <div class="guide-q">Kalau kamu bisa merancang platform tryout ideal kamu sendiri, apa tiga hal yang wajib ada di sana?</div>
-          <div class="guide-q">Menurut kamu, apa bedanya latihan soal biasa dengan simulasi tryout yang benar-benar mirip ujian aslinya?</div>
-          <div class="guide-q">[For UTBK prep] Ketika mengerjakan soal yang punya teks bacaan panjang dengan banyak pertanyaan (soal stimulus), bagaimana pengalamanmu di platform yang ada sekarang?</div>
-          <div class="guide-q">Kalau soal tryout kamu selalu berganti dan tidak pernah ada yang sama, apakah itu penting bagimu? Kenapa?</div>
-          <div class="guide-q">Apa yang paling sering membuat kamu frustrasi ketika menggunakan platform belajar online sekarang?</div>
-        </div>
-      </div>
-
       <div class="guide-block">
         <div class="guide-hd">
           <span class="guide-time">10 min</span>
-          <span class="guide-title">Concept Reaction</span>
-          <span class="guide-desc">Show the core value prop</span>
+          <span class="guide-title">Switching behavior — what would make them move</span>
         </div>
         <div class="guide-qs">
-          <div class="guide-q">[Show product concept or mockup] Bayangkan sebuah platform yang hanya fokus pada tryout dan latihan soal — tidak ada video, tidak ada kursus — tapi soalnya ribuan dan dijamin tidak akan ada yang berulang sampai kamu kehabisan stok soal baru. Apa reaksi pertamamu?</div>
-          <div class="guide-q">Apa yang menurutmu paling menarik? Apa yang membuatmu ragu atau skeptis?</div>
-          <div class="guide-q">Kalau platform ini gratis 30 hari, lalu Rp 79.000/bulan setelahnya — apakah itu masuk akal? Di angka berapa kamu mulai ragu untuk bayar?</div>
-          <div class="guide-q">Apakah kamu akan merekomendasikan ini ke teman atau adik kelas? Kenapa atau kenapa tidak?</div>
+          <div class="guide-q">Bayangkan ada platform baru yang soalnya tidak pernah berulang karena banknya sangat besar — dan soal tryout kamu tidak akan sama dengan soal yang pernah muncul saat latihan. Apakah itu sesuatu yang kamu mau? Kenapa?</div>
+          <div class="guide-q">Apa yang harus kamu lihat di sebuah platform baru sebelum kamu mau mencoba, padahal kamu sudah nyaman dengan yang sekarang?</div>
+          <div class="guide-q">Kalau gratis 30 hari, apakah kamu akan mencoba? Dan kalau setelahnya Rp 79.000/bulan — di titik mana kamu mulai ragu untuk bayar?</div>
         </div>
       </div>
-
       <div class="guide-block">
         <div class="guide-hd">
           <span class="guide-time">5 min</span>
-          <span class="guide-title">Wrap-up</span>
-          <span class="guide-desc">Close &amp; capture anything missed</span>
+          <span class="guide-title">The timing question — when and how long they actually need this</span>
         </div>
         <div class="guide-qs">
-          <div class="guide-q">Ada hal lain tentang cara kamu mempersiapkan ujian yang belum sempat kita bahas, yang mungkin penting untuk kami ketahui?</div>
-          <div class="guide-q">Kalau kami punya versi beta dalam 2 bulan, apakah kamu tertarik untuk mencoba lebih dulu dan memberikan masukan?</div>
+          <div class="guide-q">Kamu mulai serius persiapan ujian ini kapan, dan kira-kira sampai kapan? Berapa bulan totalnya?</div>
+          <div class="guide-q">Setelah ujiannya selesai, apakah kamu akan tetap pakai platform tryout untuk hal lain — atau langsung berhenti?</div>
         </div>
       </div>
     </div>
 
     <p class="note">
-      <strong>Recruitment tip:</strong> Recruit through Facebook groups "Lolos SNBT", "Tryout Masuk PTN", "Masuk SMP Favorit" and school WhatsApp parenting groups. Offer Rp 50–100K GoPay incentive per session. Aim for mix: 3 SMA kelas 12, 2 SMA kelas 11, 2 SD kelas 6 students (or their parents), 1 bimbel teacher.
+      <strong>What to listen for:</strong> If most interviewees describe a prep window shorter than 2 months, the 30-day trial strategy is broken. If they struggle to articulate why question repetition bothers them, the core differentiator may need to be reframed. If they mention that their parents pay and they don't decide, the marketing channel is wrong.
     </p>
   </div>
 </section>
 
-<!-- ===== NEXT STEPS ===== -->
+<!-- WHAT TO DO -->
 <section>
   <div class="container">
     <p class="sec-label">Recommended Actions</p>
-    <h2>What to do now, soon, and later.</h2>
-    <p class="sec-intro">
-      Sequenced by urgency. The first three are prerequisites for a credible launch — the rest build the sustainable growth engine.
-    </p>
+    <h2>In priority order, not chronological order.</h2>
 
-    <div class="steps-list">
-      <div class="step-item">
-        <span class="step-n">01</span>
-        <div class="step-body">
-          <h3>Run 6–8 user interviews before finalizing UX flows</h3>
-          <p>Validate H-02 (question repetition frustration), H-04 (trial window adequacy), and WTP assumptions. Takes 2–3 weeks. Use the guide above. Don't skip this even though the PRD is written — interviews often reveal UX priorities you'd otherwise discover post-launch.</p>
+    <div class="fact-list">
+      <div class="fact ok">
+        <span class="fact-icon">1</span>
+        <div class="fact-body">
+          <strong>Decide: B2C students first, or B2B bimbel first?</strong>
+          <span>This is the most important unanswered decision in the PRD. B2C is harder to acquire and churns seasonally. B2B/bimbel has clearer ROI, stickier usage, and your PRD's organization foundation is already designed for it. The go-to-market strategy, pricing model, and content priorities differ significantly between these paths. Commit to one before building the onboarding flow.</span>
         </div>
-        <span class="step-tag now">Do Now</span>
       </div>
-      <div class="step-item">
-        <span class="step-n">02</span>
-        <div class="step-body">
-          <h3>Seed minimum 500 questions per category before soft launch</h3>
-          <p>The non-repeat and difficulty-composition features only shine with volume. 50 questions makes them invisible. 500 questions makes them feel magical. Content is the moat — invest in it before marketing.</p>
+      <div class="fact ok">
+        <span class="fact-icon">2</span>
+        <div class="fact-body">
+          <strong>Define the minimum question bank before any public access</strong>
+          <span>Pick a number — 500 per category, 1,000, whatever the math on non-repeat sustainability works out to — and make that a hard launch gate. If you open signups before hitting that number, early users will find a product that doesn't deliver its core promise.</span>
         </div>
-        <span class="step-tag now">Do Now</span>
       </div>
-      <div class="step-item">
-        <span class="step-n">03</span>
-        <div class="step-body">
-          <h3>Identify one distribution wedge before building</h3>
-          <p>Options: partner with 3–5 bimbel centers for a free organization beta (builds trust + content feedback loop), run a public tryout event on social media (virality), or target a Facebook/Telegram community with a free first tryout. You need a story for how your first 100 users arrive.</p>
+      <div class="fact ok">
+        <span class="fact-icon">3</span>
+        <div class="fact-body">
+          <strong>Run 6–8 user interviews before finalizing the trial model</strong>
+          <span>Specifically: how long do SMP and UTBK aspirants actually prepare? If it's less than 6 weeks on average, a 30-day trial may cover the whole prep window. This single data point could change your entire monetization approach.</span>
         </div>
-        <span class="step-tag now">Do Now</span>
       </div>
-      <div class="step-item">
-        <span class="step-n">04</span>
-        <div class="step-body">
-          <h3>Launch a 200-response survey on price sensitivity and feature priorities</h3>
-          <p>Post in relevant communities. Ask about WTP brackets (Rp 49K / 79K / 99K / 149K), which features matter most, and whether they currently pay for any tryout platform. This validates H-01 and calibrates your pricing ladder.</p>
+      <div class="fact ok">
+        <span class="fact-icon">4</span>
+        <div class="fact-body">
+          <strong>Plan the payment gateway integration now, not post-launch</strong>
+          <span>Manual subscription management will break at scale. Even if you don't need it at launch, scoping and budgeting the Midtrans/Xendit integration should happen in parallel with MVP development — not as an emergency sprint after you hit 100 paying users.</span>
         </div>
-        <span class="step-tag soon">Within 2 Weeks</span>
       </div>
-      <div class="step-item">
-        <span class="step-n">05</span>
-        <div class="step-body">
-          <h3>Build a "show me, don't tell me" landing page with one free tryout</h3>
-          <p>The strongest trust signal is letting prospects experience the product before signing up. A fully functional 10-question demo tryout (with timer, scoring, and pembahasan) will convert far better than feature bullets. Build this before full auth/subscription flows.</p>
+      <div class="fact ok">
+        <span class="fact-icon">5</span>
+        <div class="fact-body">
+          <strong>Build an editorial process for question quality, not just an admin panel</strong>
+          <span>The admin UI your PRD describes is a content management tool. But content quality requires a human review process — who writes questions, who reviews them, who checks the answer keys, who updates them when exam formats change. Define this workflow before content creation starts.</span>
         </div>
-        <span class="step-tag soon">Sprint 1</span>
-      </div>
-      <div class="step-item">
-        <span class="step-n">06</span>
-        <div class="step-body">
-          <h3>Track non-repeat effectiveness as a core product metric from day one</h3>
-          <p>Log: % of sessions where system found enough fresh questions without fallback, fallback rate by difficulty tier, and average question-pool depth per user by week 4. If fallback rate exceeds 20%, content quality is lagging feature expectations.</p>
-        </div>
-        <span class="step-tag soon">Before Launch</span>
-      </div>
-      <div class="step-item">
-        <span class="step-n">07</span>
-        <div class="step-body">
-          <h3>Validate the organization/bimbel market opportunity post-MVP</h3>
-          <p>Run 4–6 interviews with bimbel owners and school coordinators. The PRD's organization foundation is well-designed — but the actual demand, pricing, and decision-making process for institutional buyers needs separate validation. This is your growth path to Series A.</p>
-        </div>
-        <span class="step-tag later">Post-MVP</span>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
 <footer class="footer">
   <div class="container">
-    <p>SaaS Bank Soal &amp; Try Out · Idea Validation Research · July 2026 · Based on PRD Final MVP V1.1</p>
-    <p style="margin-top:6px;">This report synthesizes desk research, community listening, and PRD analysis. Primary interview data should be gathered to confirm key assumptions before production investment.</p>
+    <p>SaaS Bank Soal &amp; Try Out · Idea Validation Research · July 2026</p>
+    <p style="margin-top:6px;">Based on PRD Final MVP V1.1 and desk research. Findings marked "Unknown" require primary user interviews to resolve.</p>
   </div>
 </footer>
 
 <script>
-// Subtle grid/dot background inspired by exam answer sheets
-(function() {
+(function(){
   const canvas = document.getElementById('bg-canvas');
   const ctx = canvas.getContext('2d');
-  let W, H, isDark;
-
-  function resize() {
-    W = canvas.width  = canvas.offsetWidth;
+  let W, H;
+  function resize(){
+    W = canvas.width = canvas.offsetWidth;
     H = canvas.height = canvas.offsetHeight;
     draw();
   }
-
-  function getDark() {
+  function isDark(){
     const t = document.documentElement.getAttribute('data-theme');
-    if (t === 'dark') return true;
-    if (t === 'light') return false;
+    if(t==='dark') return true;
+    if(t==='light') return false;
     return window.matchMedia('(prefers-color-scheme: dark)').matches;
   }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    isDark = getDark();
-    const dotColor = isDark ? 'rgba(200,195,180,0.12)' : 'rgba(30,25,20,0.09)';
-    const spacing = 22;
-    ctx.fillStyle = dotColor;
-    for (let x = spacing; x < W; x += spacing) {
-      for (let y = spacing; y < H; y += spacing) {
-        ctx.beginPath();
-        ctx.arc(x, y, 1, 0, Math.PI * 2);
-        ctx.fill();
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const dark = isDark();
+    const dot = dark ? 'rgba(200,195,180,0.1)' : 'rgba(20,18,15,0.07)';
+    ctx.fillStyle = dot;
+    const sp = 24;
+    for(let x=sp;x<W;x+=sp){
+      for(let y=sp;y<H;y+=sp){
+        ctx.beginPath(); ctx.arc(x,y,1,0,Math.PI*2); ctx.fill();
       }
     }
-    // Subtle diagonal guide lines (like exam paper)
-    ctx.strokeStyle = isDark ? 'rgba(200,195,180,0.04)' : 'rgba(30,25,20,0.04)';
-    ctx.lineWidth = 1;
-    for (let i = -H; i < W + H; i += 66) {
-      ctx.beginPath();
-      ctx.moveTo(i, 0);
-      ctx.lineTo(i + H, H);
-      ctx.stroke();
-    }
   }
-
   resize();
   window.addEventListener('resize', resize);
-  const mq = window.matchMedia('(prefers-color-scheme: dark)');
-  mq.addEventListener('change', draw);
-  const obs = new MutationObserver(draw);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+  new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();
 </script>
-
 </body>
 </html>
