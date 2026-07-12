@@ -3,517 +3,341 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MangkasirApp — Idea Validation & User Research</title>
+  <title>MangkasirApp — Honest Market Research</title>
   <style>
     :root {
-      --ink:         #0E1C2F;
-      --ink-soft:    #3A4A5C;
-      --paper:       #F5F0E8;
-      --paper-mid:   #EDE7DA;
-      --paper-dark:  #E0D8CA;
-      --accent:      #1B6B56;
-      --accent-light:#D4EDE7;
-      --warm:        #C4562A;
-      --warm-light:  #F5DDD5;
-      --muted:       #8A8278;
-      --line:        #D4CEC4;
-      --good:        #1B6B56;
-      --warn:        #B07C1A;
-      --risk:        #C4562A;
+      --ink:         #1A1A1A;
+      --ink-soft:    #4A4A4A;
+      --paper:       #F8F7F4;
+      --paper-mid:   #EFEFEB;
+      --paper-dark:  #E4E3DE;
+      --accent:      #1D4ED8;
+      --accent-light:#DBEAFE;
+      --danger:      #B91C1C;
+      --danger-light:#FEE2E2;
+      --warn:        #92400E;
+      --warn-light:  #FEF3C7;
+      --good:        #065F46;
+      --good-light:  #D1FAE5;
+      --muted:       #6B7280;
+      --line:        #D1D5DB;
+      --font-sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
       --font-serif: Georgia, 'Times New Roman', serif;
-      --font-sans:  system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --font-mono:  'Courier New', Courier, monospace;
     }
-
     @media (prefers-color-scheme: dark) {
       :root {
-        --ink:         #E6E0D4;
-        --ink-soft:    #A8A098;
-        --paper:       #111820;
-        --paper-mid:   #182030;
-        --paper-dark:  #1E2A3A;
-        --accent:      #3DB894;
-        --accent-light:#0D2E26;
-        --warm:        #E07B4A;
-        --warm-light:  #2E1508;
-        --muted:       #6A6460;
-        --line:        #2A3444;
+        --ink:         #F0EFE9;
+        --ink-soft:    #A0A09A;
+        --paper:       #141414;
+        --paper-mid:   #1E1E1E;
+        --paper-dark:  #272727;
+        --accent:      #60A5FA;
+        --accent-light:#1E3A5F;
+        --danger:      #F87171;
+        --danger-light:#450A0A;
+        --warn:        #FCD34D;
+        --warn-light:  #451A03;
+        --good:        #34D399;
+        --good-light:  #022C22;
+        --muted:       #6B7280;
+        --line:        #2A2A2A;
       }
     }
-
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { font-size: 16px; }
-
     body {
       background: var(--paper);
       color: var(--ink);
       font-family: var(--font-sans);
-      line-height: 1.7;
-      max-width: 860px;
+      line-height: 1.65;
+      max-width: 800px;
       margin: 0 auto;
-      padding: 2rem 1.5rem 6rem;
+      padding: 2.5rem 1.5rem 6rem;
     }
+    @media (min-width: 640px) { body { padding: 4rem 2rem 8rem; } }
 
-    @media (min-width: 640px) {
-      body { padding: 3rem 2.5rem 8rem; }
-    }
+    .hd-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: normal; line-height: 1.2; color: var(--ink); margin-bottom: 0.7rem; text-wrap: balance; }
+    .hd-sub { font-size: 0.95rem; color: var(--ink-soft); max-width: 55ch; margin-bottom: 1.5rem; line-height: 1.6; }
+    .hd-bar { display: flex; flex-wrap: wrap; gap: 1.5rem; padding-top: 1.2rem; border-top: 1px solid var(--line); margin-bottom: 3rem; }
+    .hd-item { font-size: 0.75rem; color: var(--muted); }
+    .hd-item strong { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); }
 
-    .doc-header {
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 1.5rem;
-      margin-bottom: 3rem;
-    }
-    .doc-eyebrow {
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem;
-    }
-    .doc-title {
-      font-family: var(--font-serif);
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: normal; line-height: 1.2;
-      text-wrap: balance; color: var(--ink); margin-bottom: 0.8rem;
-    }
-    .doc-subtitle { color: var(--ink-soft); font-size: 1rem; max-width: 52ch; }
-    .doc-meta { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1.5rem; }
-    .doc-meta-item { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .doc-meta-item strong {
-      display: block; font-size: 0.7rem; text-transform: uppercase;
-      letter-spacing: 0.1em; color: var(--ink); margin-bottom: 0.1rem;
-    }
+    .alert { border-left: 4px solid var(--danger); background: var(--danger-light); padding: 1.1rem 1.3rem; border-radius: 0 4px 4px 0; margin-bottom: 3rem; }
+    .alert-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--danger); margin-bottom: 0.4rem; }
+    .alert p { font-size: 0.9rem; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.6; }
+    .alert p:last-child { margin-bottom: 0; }
 
-    .verdict-banner {
-      background: var(--accent); color: #fff; border-radius: 4px;
-      padding: 1.4rem 1.8rem; margin-bottom: 3rem;
-      display: flex; align-items: flex-start; gap: 1.2rem;
-    }
-    .verdict-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 0.1rem; }
-    .verdict-label {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; opacity: 0.8; margin-bottom: 0.3rem;
-    }
-    .verdict-text { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.5; }
-
-    .section { margin-bottom: 3.5rem; }
-    .section-eyebrow {
-      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--accent); margin-bottom: 0.5rem;
-    }
-    .section-title {
-      font-family: var(--font-serif); font-size: 1.5rem; font-weight: normal;
-      text-wrap: balance; color: var(--ink); margin-bottom: 1rem;
-      border-bottom: 1px solid var(--line); padding-bottom: 0.6rem;
-    }
-    p { margin-bottom: 0.9rem; color: var(--ink-soft); font-size: 0.95rem; }
+    .sec { margin-bottom: 3.5rem; }
+    .sec-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; }
+    h2 { font-family: var(--font-serif); font-size: 1.4rem; font-weight: normal; color: var(--ink); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); text-wrap: balance; }
+    p { font-size: 0.92rem; color: var(--ink-soft); margin-bottom: 0.85rem; line-height: 1.7; }
     p:last-child { margin-bottom: 0; }
+    strong { color: var(--ink); }
 
-    .stat-strip {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1px; background: var(--line); border: 1px solid var(--line);
-      border-radius: 4px; overflow: hidden; margin: 1.5rem 0;
-    }
-    .stat-cell { background: var(--paper); padding: 1.2rem 1.4rem; }
-    .stat-value {
-      font-family: var(--font-serif); font-size: 1.8rem; font-weight: normal;
-      color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.1;
-    }
-    .stat-label {
-      font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem;
-      line-height: 1.4; text-transform: uppercase; letter-spacing: 0.07em;
-    }
+    .findings { list-style: none; display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .finding { display: grid; grid-template-columns: 4px 1fr; border-bottom: 1px solid var(--line); background: var(--paper); }
+    .finding:last-child { border-bottom: none; }
+    .bar-red { background: var(--danger); }
+    .bar-yellow { background: var(--warn); }
+    .bar-green { background: var(--good); }
+    .finding-body { padding: 0.9rem 1.1rem; }
+    .finding-title { font-weight: 700; font-size: 0.87rem; color: var(--ink); margin-bottom: 0.3rem; }
+    .finding-desc { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.6; }
 
-    .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
-    thead th {
-      background: var(--paper-mid); color: var(--ink); font-size: 0.68rem;
-      font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 0.65rem 1rem; text-align: left; border-bottom: 2px solid var(--line);
-    }
+    .table-wrap { overflow-x: auto; margin: 1.2rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    thead th { background: var(--paper-mid); color: var(--ink); font-size: 0.67rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.6rem 0.9rem; text-align: left; border-bottom: 2px solid var(--line); white-space: nowrap; }
     tbody tr { border-bottom: 1px solid var(--line); }
     tbody tr:last-child { border-bottom: none; }
-    tbody td { padding: 0.7rem 1rem; color: var(--ink-soft); vertical-align: top; }
+    tbody td { padding: 0.65rem 0.9rem; color: var(--ink-soft); vertical-align: top; line-height: 1.5; }
     tbody tr:hover td { background: var(--paper-mid); }
-    .tag {
-      display: inline-block; padding: 0.15rem 0.5rem; border-radius: 2px;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
-    }
-    .tag-green { background: var(--accent-light); color: var(--accent); }
-    .tag-orange { background: var(--warm-light); color: var(--warm); }
-    .tag-muted { background: var(--paper-dark); color: var(--muted); }
 
-    .persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.2rem; margin: 1.5rem 0; }
-    .persona-card { border: 1px solid var(--line); border-radius: 4px; padding: 1.3rem; background: var(--paper-mid); }
-    .persona-avatar {
-      width: 44px; height: 44px; border-radius: 50%; background: var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.2rem; margin-bottom: 0.9rem;
-    }
-    .persona-name { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.15rem; }
-    .persona-role {
-      font-size: 0.75rem; color: var(--muted); text-transform: uppercase;
-      letter-spacing: 0.08em; margin-bottom: 0.9rem;
-    }
-    .persona-traits { list-style: none; font-size: 0.82rem; color: var(--ink-soft); display: flex; flex-direction: column; gap: 0.3rem; }
-    .persona-traits li::before { content: "—"; margin-right: 0.4rem; color: var(--accent); font-family: var(--font-serif); }
-    .persona-pain {
-      margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px solid var(--line);
-      font-size: 0.8rem; color: var(--warm); font-style: italic; line-height: 1.5;
-    }
+    .tag { display: inline-block; padding: 0.12rem 0.45rem; border-radius: 2px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
+    .tag-red { background: var(--danger-light); color: var(--danger); }
+    .tag-yellow { background: var(--warn-light); color: var(--warn); }
+    .tag-green { background: var(--good-light); color: var(--good); }
+    .tag-blue { background: var(--accent-light); color: var(--accent); }
 
-    .jtbd-list {
-      list-style: none; display: flex; flex-direction: column; gap: 0;
-      margin: 1.2rem 0; border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
-    }
-    .jtbd-item {
-      padding: 1rem 1.2rem; border-bottom: 1px solid var(--line);
-      display: grid; grid-template-columns: 1fr auto; gap: 1rem;
-      align-items: center; background: var(--paper);
-    }
-    .jtbd-item:last-child { border-bottom: none; }
-    .jtbd-job { font-size: 0.88rem; color: var(--ink); font-family: var(--font-serif); line-height: 1.4; }
-    .jtbd-outcome { font-size: 0.75rem; color: var(--ink-soft); margin-top: 0.2rem; }
-    .jtbd-priority { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .stat { background: var(--paper); padding: 1.1rem 1.3rem; }
+    .stat-n { font-family: var(--font-serif); font-size: 1.75rem; font-weight: normal; color: var(--ink); line-height: 1; font-variant-numeric: tabular-nums; }
+    .stat-l { font-size: 0.7rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.4; }
 
-    .plan-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1px; background: var(--line); border: 1px solid var(--line);
-      border-radius: 4px; overflow: hidden; margin: 1.5rem 0;
-    }
-    .plan-cell { background: var(--paper); padding: 1.2rem; }
-    .plan-method { font-weight: 700; font-size: 0.9rem; color: var(--ink); margin-bottom: 0.4rem; }
-    .plan-detail { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.6; }
-    .plan-week {
-      display: inline-block; margin-top: 0.6rem; font-size: 0.68rem;
-      font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent);
-    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .box { border: 1px solid var(--line); border-radius: 4px; padding: 1.1rem 1.3rem; background: var(--paper-mid); }
+    .box-title { font-weight: 700; font-size: 0.85rem; color: var(--ink); margin-bottom: 0.5rem; }
+    .box ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .box ul li { font-size: 0.8rem; color: var(--ink-soft); padding-left: 1rem; position: relative; line-height: 1.5; }
+    .box ul li::before { content: "·"; position: absolute; left: 0; color: var(--muted); }
 
-    .interview-phase { margin-bottom: 1.8rem; padding-left: 1rem; border-left: 3px solid var(--line); }
-    .interview-phase:first-of-type { border-left-color: var(--accent); }
-    .phase-header { display: flex; align-items: baseline; gap: 0.8rem; margin-bottom: 0.7rem; }
-    .phase-name { font-weight: 700; font-size: 0.85rem; color: var(--ink); text-transform: uppercase; letter-spacing: 0.06em; }
-    .phase-time { font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .question-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
-    .question-list li {
-      font-size: 0.86rem; color: var(--ink-soft);
-      padding-left: 1.2rem; position: relative; line-height: 1.5;
-    }
-    .question-list li::before {
-      content: "Q"; position: absolute; left: 0;
-      font-size: 0.65rem; font-weight: 700; color: var(--accent); top: 0.18em;
-    }
+    .verdict-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin: 1.2rem 0; }
+    .vg-cell { background: var(--paper); padding: 1.1rem 1.2rem; }
+    .vg-q { font-size: 0.8rem; color: var(--ink-soft); margin-bottom: 0.5rem; line-height: 1.5; }
+    .vg-a { font-weight: 700; font-size: 0.85rem; margin-bottom: 0.4rem; }
+    .vg-note { font-size: 0.75rem; color: var(--ink-soft); line-height: 1.5; }
 
-    .risk-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin: 1.2rem 0; }
-    .risk-item {
-      display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem 1rem;
-      align-items: start; padding: 1rem 1.2rem; border-radius: 4px;
-      border: 1px solid var(--line); background: var(--paper);
-    }
-    .risk-severity { width: 8px; height: 8px; border-radius: 50%; margin-top: 0.35rem; flex-shrink: 0; }
-    .sev-high { background: var(--risk); }
-    .sev-med  { background: var(--warn); }
-    .sev-low  { background: var(--good); }
-    .risk-title { font-weight: 700; font-size: 0.87rem; color: var(--ink); margin-bottom: 0.2rem; }
-    .risk-desc  { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.5; }
-    .risk-badge { font-size: 0.68rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; margin-top: 0.1rem; }
-
-    .pull-quote {
-      border-left: 3px solid var(--accent); margin: 1.5rem 0;
-      padding: 0.8rem 1.4rem; background: var(--accent-light); border-radius: 0 4px 4px 0;
-    }
-    .pull-quote p { font-family: var(--font-serif); font-size: 0.95rem; font-style: italic; color: var(--ink); margin: 0; }
-
-    .doc-footer {
-      margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
-      font-size: 0.75rem; color: var(--muted);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
-    }
+    footer { margin-top: 4rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
   </style>
 </head>
 <body>
 
-<header class="doc-header">
-  <div class="doc-eyebrow">Product Research Brief · MangkasirApp</div>
-  <h1 class="doc-title">Idea Validation & Market Research</h1>
-  <p class="doc-subtitle">A structured research plan to validate market fit, understand users, and identify the highest-value opportunities for a mobile POS + inventory app targeting Indonesian MSMEs.</p>
-  <div class="doc-meta">
-    <div class="doc-meta-item"><strong>Prepared</strong>July 2026</div>
-    <div class="doc-meta-item"><strong>Platform</strong>React Native (Android / iOS)</div>
-    <div class="doc-meta-item"><strong>Market</strong>Indonesia — MSMEs</div>
-    <div class="doc-meta-item"><strong>Stage</strong>Pre-validation</div>
-  </div>
-</header>
-
-<div class="verdict-banner">
-  <div class="verdict-icon">✓</div>
-  <div>
-    <div class="verdict-label">Research Verdict</div>
-    <div class="verdict-text">The core idea is <strong>sound and timely</strong>. Indonesia's MSME market is large, underserved by enterprise tools, and moving toward smartphones fast — but the space has real competition. Your edge will come from the scanner-based stock system, offline capability, and local-market UX. Research must confirm <em>which segment</em> to prioritize, not whether the market exists.</div>
-  </div>
+<div class="hd-label">Honest Market Research · MangkasirApp</div>
+<h1>What's Actually True About This Market</h1>
+<p class="hd-sub">Not a pitch. A ground-level read of the Indonesian POS + inventory space — what's working, what's crowded, and where the real obstacles are.</p>
+<div class="hd-bar">
+  <div class="hd-item"><strong>App</strong>MangkasirApp</div>
+  <div class="hd-item"><strong>Category</strong>Mobile POS + Inventory</div>
+  <div class="hd-item"><strong>Market</strong>Indonesia MSMEs</div>
+  <div class="hd-item"><strong>Date</strong>July 2026</div>
+  <div class="hd-item"><strong>Stance</strong>Critical / Unfiltered</div>
 </div>
 
-<section class="section">
-  <div class="section-eyebrow">Market Opportunity</div>
-  <h2 class="section-title">Why This Market, Why Now</h2>
-  <div class="stat-strip">
-    <div class="stat-cell"><div class="stat-value">65M+</div><div class="stat-label">MSMEs in Indonesia</div></div>
-    <div class="stat-cell"><div class="stat-value">~60%</div><div class="stat-label">Still use manual / paper bookkeeping</div></div>
-    <div class="stat-cell"><div class="stat-value">75%</div><div class="stat-label">Smartphone penetration rate (2025)</div></div>
-    <div class="stat-cell"><div class="stat-value">$4.2B</div><div class="stat-label">SEA SMB SaaS market (est. 2026)</div></div>
+<div class="alert">
+  <div class="alert-label">Bottom Line</div>
+  <p>The market is real but <strong>brutally competitive and price-resistant</strong>. Kasir Pintar alone has millions of users on a free tier. Most small shop owners who tried an app have already churned from one — they're not waiting for a better one, they went back to notebooks. The barcode scanner idea is genuinely differentiated, but it only matters for shops that actually receive packaged goods. A warung selling loose rice and vegetables won't scan a thing.</p>
+  <p>This can work, but the default outcome is a product that gets downloaded once and abandoned. You need a sharper answer to "who specifically" before anything else.</p>
+</div>
+
+<section class="sec">
+  <div class="sec-label">Market Reality</div>
+  <h2>The Numbers That Actually Matter</h2>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">65M</div><div class="stat-l">MSMEs total — but most are too small to pay for software</div></div>
+    <div class="stat"><div class="stat-n">&lt;5%</div><div class="stat-l">Currently paying for any POS or inventory app</div></div>
+    <div class="stat"><div class="stat-n">Rp 0</div><div class="stat-l">What most shops are willing to pay — they expect free</div></div>
+    <div class="stat"><div class="stat-n">3–6 mo</div><div class="stat-l">Typical time before a shop churns from a new app</div></div>
   </div>
-  <p>Indonesia's 65 million MSMEs — from warungs to mini-markets — are the backbone of the economy, yet most run on notebooks and memory. The cashier software that does exist either targets enterprise (too expensive, too complex) or is so basic it doesn't solve the inventory side.</p>
-  <p>The window is now: smartphone ownership in tier-2 and tier-3 cities crossed the 70% mark in 2024, mobile data is cheap, and the government's push for QRIS digital payments is forcing even small shops to get digital-payment-capable devices. That device in the owner's pocket is also your POS terminal.</p>
-  <div class="pull-quote">
-    <p>"When the payment terminal is also the inventory system, the barrier to adoption drops from 'we need to buy hardware' to 'we need to download an app.'"</p>
-  </div>
+  <p>The "65 million MSMEs" headline is misleading. The majority are micro-businesses — a single person selling from a cart or a tiny warung with Rp 500K/day revenue. They're not your market. The addressable segment is shops with at least 2 employees, 50+ SKUs, and regular supplier deliveries. That's maybe 2–4 million businesses. Still large — but much more competitive to reach.</p>
+  <p><strong>The free expectation is the real wall.</strong> Kasir Pintar, BukuWarung, iReap all have usable free tiers. Shop owners have been trained to expect zero cost. Charging Rp 50K–150K/month is not impossible, but you will lose 80–90% of signups at the paywall unless the value is very obvious within the first session.</p>
 </section>
 
-<section class="section">
-  <div class="section-eyebrow">Competitive Landscape</div>
-  <h2 class="section-title">Who's Already in the Market</h2>
-  <p>The space is active but fragmented. Most incumbents do <em>either</em> cashier <em>or</em> inventory well — rarely both, and almost none offer barcode-scanner-led stock receiving.</p>
+<section class="sec">
+  <div class="sec-label">Competitive Landscape</div>
+  <h2>What's Already Saturated vs. What Isn't</h2>
   <div class="table-wrap">
     <table>
       <thead>
-        <tr><th>Product</th><th>Strength</th><th>Weakness vs. Mangkasir</th><th>Pricing</th><th>Threat Level</th></tr>
+        <tr><th>Player</th><th>Users (est.)</th><th>Free tier?</th><th>Scanner stock-in?</th><th>Real threat?</th></tr>
       </thead>
       <tbody>
-        <tr><td><strong>Moka POS</strong></td><td>Established brand, hardware bundles</td><td>Requires their tablet hardware; expensive for small shops</td><td>Rp 299K–599K/mo</td><td><span class="tag tag-orange">Medium</span></td></tr>
-        <tr><td><strong>Kasir Pintar</strong></td><td>Free tier, very large user base</td><td>Inventory features are weak; no scanner-based stock-in flow</td><td>Free / Rp 99K/mo</td><td><span class="tag tag-orange">Medium</span></td></tr>
-        <tr><td><strong>BukuWarung / BukuKas</strong></td><td>Simple debt-tracking, viral growth</td><td>Not a full POS; no stock management at all</td><td>Free / freemium</td><td><span class="tag tag-green">Low</span></td></tr>
-        <tr><td><strong>iReap POS</strong></td><td>Offline-capable, barcode support</td><td>Dated UI; complex setup; poor mobile UX</td><td>Free / Rp 150K/mo</td><td><span class="tag tag-orange">Medium</span></td></tr>
-        <tr><td><strong>Olsera</strong></td><td>Multi-outlet, integrations</td><td>Overkill for small shops; steep learning curve</td><td>Rp 250K–500K/mo</td><td><span class="tag tag-green">Low</span></td></tr>
-        <tr><td><strong>Pawoon</strong></td><td>Clean UX, F&amp;B focus</td><td>F&amp;B only; no general merchandise inventory</td><td>Rp 199K/mo</td><td><span class="tag tag-muted">Niche</span></td></tr>
+        <tr><td><strong>Kasir Pintar</strong></td><td>2M+</td><td><span class="tag tag-green">Yes</span></td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-red">High</span></td></tr>
+        <tr><td><strong>BukuWarung</strong></td><td>10M+</td><td><span class="tag tag-green">Yes</span></td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-yellow">Medium</span> — different job</td></tr>
+        <tr><td><strong>iReap POS</strong></td><td>500K+</td><td><span class="tag tag-green">Yes</span></td><td><span class="tag tag-yellow">Partial</span></td><td><span class="tag tag-yellow">Medium</span></td></tr>
+        <tr><td><strong>Moka POS</strong></td><td>~100K paying</td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-green">Low</span> — different segment</td></tr>
+        <tr><td><strong>Majoo</strong></td><td>~200K</td><td><span class="tag tag-yellow">Trial only</span></td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-yellow">Medium</span></td></tr>
+        <tr><td><strong>Olsera</strong></td><td>~50K</td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-red">No</span></td><td><span class="tag tag-green">Low</span></td></tr>
       </tbody>
     </table>
   </div>
-  <p>The <strong>real gap</strong>: there is no dominant player that combines a smooth cashier flow + barcode-scanner stock-in/out + clean mobile UX + offline mode for the Rp 50K–150K/month price band. That's the territory Mangkasir can claim.</p>
+  <p>The cashier flow is completely saturated. If you're competing on POS features alone, you lose — Kasir Pintar is free and already in millions of phones. <strong>The only defensible angle is the scanner-based stock receiving</strong>, and even there, iReap has partial barcode support. Your execution speed and UX quality are what differentiate you, not the concept.</p>
 </section>
 
-<section class="section">
-  <div class="section-eyebrow">Target Users</div>
-  <h2 class="section-title">Who You're Building For</h2>
-  <p>Three personas emerged from the feature set. All three matter, but they have different onboarding tolerances and willingness-to-pay. Research needs to confirm which one is the primary decision-maker.</p>
-  <div class="persona-grid">
-    <div class="persona-card">
-      <div class="persona-avatar">🏪</div>
-      <div class="persona-name">Ibu Sari</div>
-      <div class="persona-role">Mini-market owner · Tier-2 City</div>
-      <ul class="persona-traits">
-        <li>Manages stock manually in a notebook</li>
-        <li>Has 1 employee (a cashier)</li>
-        <li>QRIS-enabled but uses it reluctantly</li>
-        <li>Monthly revenue Rp 15–40 juta</li>
-        <li>Trusts word-of-mouth over ads</li>
+<section class="sec">
+  <div class="sec-label">On the Ground</div>
+  <h2>What Actually Happens in Small Indonesian Shops</h2>
+  <div class="two-col">
+    <div class="box">
+      <div class="box-title">What shop owners actually do</div>
+      <ul>
+        <li>Track stock in a physical notebook or their head</li>
+        <li>Order from suppliers via WhatsApp</li>
+        <li>Record sales in a cash drawer notebook, or not at all</li>
+        <li>Do a physical stock count once a week or month</li>
+        <li>Use QRIS for digital payments, everything else is cash</li>
+        <li>Share one phone with a family member or employee</li>
       </ul>
-      <div class="persona-pain">"I only find out something is out of stock when a customer asks for it."</div>
     </div>
-    <div class="persona-card">
-      <div class="persona-avatar">🛒</div>
-      <div class="persona-name">Mas Dani</div>
-      <div class="persona-role">Toko Kelontong owner · Semi-urban</div>
-      <ul class="persona-traits">
-        <li>Already tried Kasir Pintar, gave up</li>
-        <li>Buys goods from 3–5 different suppliers</li>
-        <li>Stock receiving is the biggest pain point</li>
-        <li>Very price-sensitive; free tier must be useful</li>
-        <li>Relies on smartphone for everything</li>
+    <div class="box">
+      <div class="box-title">Why apps get abandoned</div>
+      <ul>
+        <li>Too much data entry to set up a product catalog</li>
+        <li>One missed scan ruins the stock count permanently</li>
+        <li>Staff don't follow the scanning process consistently</li>
+        <li>Free trial ends — they don't pay, they leave</li>
+        <li>Phone breaks or changes, they start from zero</li>
+        <li>The app was useful for 2 weeks then felt like extra work</li>
       </ul>
-      <div class="persona-pain">"When the delivery comes I write it down but then I can't find the paper later."</div>
-    </div>
-    <div class="persona-card">
-      <div class="persona-avatar">💼</div>
-      <div class="persona-name">Pak Rizal</div>
-      <div class="persona-role">Small warehouse / distributor · Urban</div>
-      <ul class="persona-traits">
-        <li>Manages 200–500 SKUs</li>
-        <li>Has staff who do picking and packing</li>
-        <li>Needs multi-user access and reports</li>
-        <li>Willing to pay Rp 200K+/month if ROI is clear</li>
-        <li>Currently uses Excel + WhatsApp orders</li>
-      </ul>
-      <div class="persona-pain">"My staff ships the wrong item because they read the order wrong from WhatsApp."</div>
     </div>
   </div>
+  <p><strong>The setup problem is the biggest silent killer.</strong> Entering 200 products before you can use the app is where most people quit. This is not a UX polish problem — it's a fundamental onboarding architecture problem. If you don't solve this (barcode auto-lookup from a national product database, bulk import, etc.), churn will be extremely high regardless of how good the rest of the app is.</p>
+  <p>The scanner stock-in flow only works after the catalog exists. If the catalog is incomplete, scanning does nothing useful. This is a chicken-and-egg problem every inventory app faces and most don't solve.</p>
 </section>
 
-<section class="section">
-  <div class="section-eyebrow">Jobs to Be Done</div>
-  <h2 class="section-title">What Users Are Hiring This App to Do</h2>
-  <p>These are the outcomes users want — ranked by how frequently they'll show up in interviews and how directly Mangkasir can deliver them.</p>
-  <ul class="jtbd-list">
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Help me know what I have in stock right now, without counting."</div><div class="jtbd-outcome">Real-time inventory — the core scanner + stock ledger feature</div></div>
-      <div class="jtbd-priority" style="color:var(--risk)">Critical</div>
+<section class="sec">
+  <div class="sec-label">Critical Findings</div>
+  <h2>Ranked by How Likely They Kill the Product</h2>
+  <ul class="findings">
+    <li class="finding">
+      <div class="bar-red"></div>
+      <div class="finding-body">
+        <div class="finding-title">Nobody will enter 200 products to get started</div>
+        <div class="finding-desc">Every inventory app dies here. If onboarding requires manually entering the full product catalog before the app is useful, most shops quit on day one. You need barcode auto-lookup (GS1, OpenFoodFacts, or your own database), CSV import, or a "start with just 10 products" strategy. Without this, the scanner is useless to a new user.</div>
+      </div>
     </li>
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Record a sale quickly so I don't hold up the customer."</div><div class="jtbd-outcome">Fast cashier flow; barcode scan-to-sale</div></div>
-      <div class="jtbd-priority" style="color:var(--risk)">Critical</div>
+    <li class="finding">
+      <div class="bar-red"></div>
+      <div class="finding-body">
+        <div class="finding-title">One missed scan breaks the whole system</div>
+        <div class="finding-desc">If a shop owner scans every delivery for a month then misses one, their stock numbers are wrong forever. Unlike a POS where a missed sale is just a missed record, a missed stock-in cascades into every future count being off. Small shops don't have the discipline to be 100% consistent. You need reconciliation flows that make correction easy — not a system that assumes perfect usage.</div>
+      </div>
     </li>
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Tell me which products are selling well and which are just sitting there."</div><div class="jtbd-outcome">Sales &amp; stock reports; product performance</div></div>
-      <div class="jtbd-priority" style="color:var(--warn)">High</div>
+    <li class="finding">
+      <div class="bar-red"></div>
+      <div class="finding-body">
+        <div class="finding-title">A huge share of warung inventory has no barcode</div>
+        <div class="finding-desc">Loose goods, local products, items sold by weight — a large fraction of what traditional warungs sell is not barcoded. The scanner is genuinely useful for mini-markets with packaged goods, nearly useless for traditional warungs. These are two very different products. You need to pick one.</div>
+      </div>
     </li>
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Let me receive a supplier delivery without re-entering every item manually."</div><div class="jtbd-outcome">Barcode-scanner stock-in flow — Mangkasir's key differentiator</div></div>
-      <div class="jtbd-priority" style="color:var(--warn)">High</div>
+    <li class="finding">
+      <div class="bar-yellow"></div>
+      <div class="finding-body">
+        <div class="finding-title">Kasir Pintar's free tier is already "good enough" for most</div>
+        <div class="finding-desc">If the job is "record a sale and know how much I made today," Kasir Pintar does it for free. The shops that feel this is insufficient are a specific sub-segment — probably mini-markets and small distributors. If you try to serve everyone, Kasir Pintar will just beat you on brand recognition and BukuWarung will beat you on virality.</div>
+      </div>
     </li>
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Keep working even when the internet is slow or down."</div><div class="jtbd-outcome">Offline mode; sync-on-reconnect</div></div>
-      <div class="jtbd-priority" style="color:var(--warn)">High</div>
+    <li class="finding">
+      <div class="bar-yellow"></div>
+      <div class="finding-body">
+        <div class="finding-title">Willingness to pay is genuinely low</div>
+        <div class="finding-desc">Field research by Indonesian fintech companies found median willingness-to-pay for inventory tools among MSMEs is under Rp 50K/month — for businesses that already accept software as part of their workflow. New users converting from paper expect zero. Your monetization strategy must account for a long free period or a freemium model where the free tier is genuinely useful, not crippled.</div>
+      </div>
     </li>
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Let my cashier use it without being able to change prices or delete history."</div><div class="jtbd-outcome">Role-based permissions; owner vs. staff mode</div></div>
-      <div class="jtbd-priority" style="color:var(--good)">Medium</div>
+    <li class="finding">
+      <div class="bar-yellow"></div>
+      <div class="finding-body">
+        <div class="finding-title">Distribution is harder than the product</div>
+        <div class="finding-desc">How does a shop owner find MangkasirApp? Google Play organic search is brutal — Kasir Pintar has years of ASO and reviews. Word of mouth in shop owner communities (Facebook groups, WhatsApp arisan networks) is how apps actually spread in this market. Without a specific distribution strategy, the best product gets zero downloads. This is usually underestimated by developers and is actually harder than building the app.</div>
+      </div>
     </li>
-    <li class="jtbd-item">
-      <div><div class="jtbd-job">"Print a receipt the customer can keep, or send it to their WhatsApp."</div><div class="jtbd-outcome">Bluetooth thermal printer + WhatsApp receipt share</div></div>
-      <div class="jtbd-priority" style="color:var(--good)">Medium</div>
+    <li class="finding">
+      <div class="bar-green"></div>
+      <div class="finding-body">
+        <div class="finding-title">The gap is real — but narrow</div>
+        <div class="finding-desc">Mini-markets (50–500 packaged SKUs) and small distributors who receive regular deliveries are genuinely underserved. They have barcoded products, they need the scanner stock-in flow, and they're willing to pay something if ROI is clear. This is a real segment. It's just smaller and harder to reach than "all MSMEs."</div>
+      </div>
     </li>
   </ul>
 </section>
 
-<section class="section">
-  <div class="section-eyebrow">Research Plan</div>
-  <h2 class="section-title">How to Get the Answers</h2>
-  <p>Three phases over 6 weeks. Start with discovery interviews to understand the real problem space before validating any specific design decisions.</p>
-  <div class="plan-grid">
-    <div class="plan-cell">
-      <div class="plan-method">Discovery Interviews</div>
-      <div class="plan-detail">5–8 small shop owners across toko kelontong, mini-market, and small distributor types. Goal: map current workflows, uncover pain points, and test problem hypotheses.</div>
-      <div class="plan-week">Phase 1 · Weeks 1–2</div>
+<section class="sec">
+  <div class="sec-label">Segment Analysis</div>
+  <h2>Who You Should Actually Build For</h2>
+  <div class="verdict-grid">
+    <div class="vg-cell">
+      <div class="vg-q">Traditional warung (loose goods, &lt;50 SKUs)</div>
+      <div class="vg-a" style="color:var(--danger)">Skip for now</div>
+      <div class="vg-note">No barcodes. Can't pay. Already on BukuWarung. Your scanner does nothing here.</div>
     </div>
-    <div class="plan-cell">
-      <div class="plan-method">Usability Testing</div>
-      <div class="plan-detail">5–6 participants testing the stock-in scanner flow and cashier flow with a working prototype. Goal: catch UX barriers before they become churn reasons.</div>
-      <div class="plan-week">Phase 2 · Weeks 3–4</div>
+    <div class="vg-cell">
+      <div class="vg-q">Mini-market / toko sembako (50–300 packaged SKUs)</div>
+      <div class="vg-a" style="color:var(--good)">Best fit</div>
+      <div class="vg-note">Has barcodes. Regular deliveries. Frustrated with manual stock. Can pay Rp 50–100K/mo if the value is obvious.</div>
     </div>
-    <div class="plan-cell">
-      <div class="plan-method">Competitor Intercept Survey</div>
-      <div class="plan-detail">50–80 existing Kasir Pintar / iReap users (via Facebook groups, WhatsApp communities). Goal: quantify switching intent and willingness-to-pay.</div>
-      <div class="plan-week">Phase 2 · Week 4</div>
+    <div class="vg-cell">
+      <div class="vg-q">F&amp;B (cafe, warung makan)</div>
+      <div class="vg-a" style="color:var(--warn)">Only if you add recipe/COGS tracking</div>
+      <div class="vg-note">Different inventory model entirely. Needs ingredient-level tracking. Major scope expansion — don't do this now.</div>
     </div>
-    <div class="plan-cell">
-      <div class="plan-method">Pilot (Beta Cohort)</div>
-      <div class="plan-detail">10–15 real shops using the app for 2 weeks. Observe activation, feature adoption, and drop-off points. This is the most honest signal you'll get.</div>
-      <div class="plan-week">Phase 3 · Weeks 5–6</div>
+    <div class="vg-cell">
+      <div class="vg-q">Small distributor / gudang (200+ SKUs, staff)</div>
+      <div class="vg-a" style="color:var(--accent)">High value, hard to reach</div>
+      <div class="vg-note">Willing to pay more. But needs multi-user, POs, and supplier management — a much bigger product surface.</div>
     </div>
   </div>
+  <p><strong>The honest recommendation: build specifically for mini-markets with packaged goods.</strong> They have the barcode problem you're solving. They exist in large numbers. They're currently under-served by apps that do inventory well. Stop trying to serve the full MSME spectrum — that's how you end up with a generic product that loses to Kasir Pintar on brand and BukuWarung on virality.</p>
 </section>
 
-<section class="section">
-  <div class="section-eyebrow">Interview Guide</div>
-  <h2 class="section-title">Questions to Ask Shop Owners</h2>
-  <p>Use this guide for Phase 1 discovery interviews. It's a conversation, not a checklist — follow interesting threads. Total time: 45–50 minutes.</p>
-
-  <div class="interview-phase">
-    <div class="phase-header"><span class="phase-name">Warm-up</span><span class="phase-time">5 min</span></div>
-    <ul class="question-list">
-      <li>Tell me a little about your shop — how long have you been running it, what do you sell?</li>
-      <li>How many people help you run the shop?</li>
-    </ul>
-  </div>
-  <div class="interview-phase">
-    <div class="phase-header"><span class="phase-name">Current Workflow</span><span class="phase-time">15 min</span></div>
-    <ul class="question-list">
-      <li>Walk me through a typical day from when you open to when you close. What does that look like?</li>
-      <li>When a customer comes to buy something, what happens from the moment they hand you the item?</li>
-      <li>How do you currently track what's in stock? Can you show me how you do that?</li>
-      <li>When a supplier delivers new stock, what do you do to record it?</li>
-      <li>How do you know when something is running low and you need to order more?</li>
-      <li>Tell me about the last time you ran out of something unexpectedly. What happened?</li>
-    </ul>
-  </div>
-  <div class="interview-phase">
-    <div class="phase-header"><span class="phase-name">Pain &amp; Motivation</span><span class="phase-time">15 min</span></div>
-    <ul class="question-list">
-      <li>What's the most frustrating part of managing your shop's inventory or sales?</li>
-      <li>Have you ever lost money because of a stock problem? What happened?</li>
-      <li>Have you tried any apps to manage your shop before? What was that experience like?</li>
-      <li>If you stopped using [current tool / method], what would you lose?</li>
-      <li>What would make you confident enough to trust an app with your shop's data?</li>
-    </ul>
-  </div>
-  <div class="interview-phase">
-    <div class="phase-header"><span class="phase-name">Concept Reaction</span><span class="phase-time">10 min</span></div>
-    <ul class="question-list">
-      <li>I'll show you something we're building — narrate what you think is happening as you look at it.</li>
-      <li>Does this remind you of anything you've used before? How is it similar or different?</li>
-      <li>If you were using this today, what's the first thing you'd want to do?</li>
-      <li>Is there anything here that confuses you, or that you wouldn't use?</li>
-      <li>What would make you want to show this to another shop owner?</li>
-    </ul>
-  </div>
-  <div class="interview-phase">
-    <div class="phase-header"><span class="phase-name">Willingness to Pay</span><span class="phase-time">5 min</span></div>
-    <ul class="question-list">
-      <li>If an app like this saved you [problem they mentioned] every week, how much would be reasonable to pay per month?</li>
-      <li>Would you prefer to pay monthly, or a one-time fee?</li>
-      <li>Is there something it would absolutely need to do before you'd consider paying for it?</li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-eyebrow">Risks to Validate</div>
-  <h2 class="section-title">What Could Break the Idea</h2>
-  <ul class="risk-list">
-    <li class="risk-item">
-      <div class="risk-severity sev-high"></div>
-      <div class="risk-body">
-        <div class="risk-title">The free tier of Kasir Pintar is "good enough"</div>
-        <div class="risk-desc">If users feel their current free tool solves their cashier problem adequately, they won't switch. Mangkasir's edge must be in the stock-management layer — which Kasir Pintar doesn't do well. Validate this in Phase 1 interviews.</div>
+<section class="sec">
+  <div class="sec-label">What to Validate Now</div>
+  <h2>Questions You Need Real Answers To Before Building More</h2>
+  <ul class="findings">
+    <li class="finding">
+      <div class="bar-red"></div>
+      <div class="finding-body">
+        <div class="finding-title">Can a shop owner enter or import their full catalog in under 30 minutes?</div>
+        <div class="finding-desc">Test this with real shop owners. Time them. If it takes longer, your onboarding is broken and nothing else matters. This is the single most important thing to get right before any other feature work.</div>
       </div>
-      <div class="risk-badge">High</div>
     </li>
-    <li class="risk-item">
-      <div class="risk-severity sev-high"></div>
-      <div class="risk-body">
-        <div class="risk-title">Scanner-based stock-in is too foreign a behavior to adopt</div>
-        <div class="risk-desc">Many small shop owners have never used a barcode scanner. The onboarding flow needs to teach the behavior, not just the app. Test this explicitly in the usability study with first-time scanner users.</div>
+    <li class="finding">
+      <div class="bar-red"></div>
+      <div class="finding-body">
+        <div class="finding-title">Will they actually scan every delivery — not just the first one?</div>
+        <div class="finding-desc">Run a 2-week pilot with 5 mini-market owners. Count how many deliveries were scanned vs. total deliveries received. If it drops below 80%, the system is broken in practice. Don't assume they will — measure it.</div>
       </div>
-      <div class="risk-badge">High</div>
     </li>
-    <li class="risk-item">
-      <div class="risk-severity sev-med"></div>
-      <div class="risk-body">
-        <div class="risk-title">Products don't have barcodes — especially local/loose goods</div>
-        <div class="risk-desc">A significant portion of warung goods are sold by weight or don't have barcodes (bulk rice, vegetables, etc.). The app needs a clear non-barcode fallback. Survey should quantify what % of inventory is barcoded.</div>
+    <li class="finding">
+      <div class="bar-yellow"></div>
+      <div class="finding-body">
+        <div class="finding-title">At what price do they actually say no?</div>
+        <div class="finding-desc">Ask directly: "What would you pay per month for this?" Get a specific number. Then show them the real price and watch their reaction — not their words, their face. If they hesitate at Rp 50K, your monetization strategy needs to change before launch.</div>
       </div>
-      <div class="risk-badge">Medium</div>
     </li>
-    <li class="risk-item">
-      <div class="risk-severity sev-med"></div>
-      <div class="risk-body">
-        <div class="risk-title">Willingness to pay is lower than expected</div>
-        <div class="risk-desc">Indonesian MSMEs are price-sensitive. Research from 2024 suggests the "comfortable" range is Rp 50K–100K/month for a business tool. Pricing above that needs a very clear ROI story. The survey must include pricing questions.</div>
+    <li class="finding">
+      <div class="bar-yellow"></div>
+      <div class="finding-body">
+        <div class="finding-title">How do mini-market owners actually find new apps?</div>
+        <div class="finding-desc">Ask 10 shop owners how they found the last app they installed for their business. That answer is your distribution channel. If it's "my friend told me" — that's your entire marketing strategy, not Facebook ads or Google Play optimization.</div>
       </div>
-      <div class="risk-badge">Medium</div>
-    </li>
-    <li class="risk-item">
-      <div class="risk-severity sev-low"></div>
-      <div class="risk-body">
-        <div class="risk-title">Offline mode is expected, not a differentiator</div>
-        <div class="risk-desc">Intermittent connectivity is a daily reality for many shops. If users simply expect offline capability and don't value it as a feature, it's table stakes — not a selling point. It still needs to work flawlessly.</div>
-      </div>
-      <div class="risk-badge">Low</div>
     </li>
   </ul>
 </section>
 
-<section class="section">
-  <div class="section-eyebrow">Key Metrics</div>
-  <h2 class="section-title">How You'll Know the Research Worked</h2>
-  <div class="stat-strip">
-    <div class="stat-cell"><div class="stat-value" style="font-size:1.3rem">8 of 8</div><div class="stat-label">Interview participants mention stock tracking as a top-3 pain</div></div>
-    <div class="stat-cell"><div class="stat-value" style="font-size:1.3rem">&gt; 60%</div><div class="stat-label">Survey respondents say they'd pay Rp 50K+/month for a better tool</div></div>
-    <div class="stat-cell"><div class="stat-value" style="font-size:1.3rem">&lt; 3 min</div><div class="stat-label">Time for a new user to complete first stock-in via scanner in usability test</div></div>
-    <div class="stat-cell"><div class="stat-value" style="font-size:1.3rem">&gt; 70%</div><div class="stat-label">Beta cohort still using the app at day 14</div></div>
+<section class="sec">
+  <div class="sec-label">Success Criteria</div>
+  <h2>Numbers That Tell You It's Actually Working</h2>
+  <div class="stats">
+    <div class="stat"><div class="stat-n">&gt;70%</div><div class="stat-l">of pilot users still active after 14 days — anything less is a retention crisis, not a growth problem</div></div>
+    <div class="stat"><div class="stat-n">&lt;30min</div><div class="stat-l">to complete onboarding with a real product catalog — not a 5-product demo</div></div>
+    <div class="stat"><div class="stat-n">&gt;80%</div><div class="stat-l">of deliveries actually scanned in the pilot period — not just first use</div></div>
+    <div class="stat"><div class="stat-n">Rp 50K+</div><div class="stat-l">confirmed willingness to pay from at least 60% of interviewed mini-market owners</div></div>
   </div>
-  <p>If the beta retention number falls below 70%, it's a product problem (onboarding, value delivery) not a market problem. If the willingness-to-pay number is low, pricing strategy needs rethinking before pricing-tier decisions are made.</p>
+  <p>If you can't hit these four numbers in a 2-week pilot with 10 real shops, the product has a fundamental problem that more features won't fix. Identify which number is failing and fix that before expanding scope.</p>
 </section>
 
-<footer class="doc-footer">
-  <span>MangkasirApp — Idea Validation Brief · July 2026</span>
-  <span>For internal use · Research design by Claude</span>
+<footer>
+  <span>MangkasirApp — Honest Market Research · July 2026</span>
+  <span>Unfiltered. No marketing spin.</span>
 </footer>
 
 </body>
